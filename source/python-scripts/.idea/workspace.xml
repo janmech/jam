@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="49572844-21c2-4338-8393-f495e756a6db" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../help/jam.helios.maxhelp" beforeDir="false" afterPath="$PROJECT_DIR$/../../help/jam.helios.maxhelp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../help/jam.jit.gl.ilda.sketch.maxhelp" beforeDir="false" afterPath="$PROJECT_DIR$/../../help/jam.jit.gl.ilda.sketch.maxhelp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../snippets/ILDA Player.maxsnip" beforeDir="false" afterPath="$PROJECT_DIR$/../../snippets/ILDA Player.maxsnip" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/.clang-format" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/.clang-format" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/.git-blame-ignore-revs" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/.git-blame-ignore-revs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/.github/workflows/test.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/.github/workflows/test.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/.gitmodules" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/.gitmodules" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/Authors.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/Authors.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/Conan.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/Conan.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/License.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/License.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/ReadMe.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/ReadMe.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/conanfile.py" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/conanfile.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/API-Attribute.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/API-Attribute.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/API-Buffer.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/API-Buffer.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/GuideToAudio.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/GuideToAudio.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/GuideToDataspaces.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/GuideToDataspaces.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/GuideToInitialization.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/GuideToInitialization.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/GuideToSpecialMethods.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/GuideToSpecialMethods.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/GuideToThreading.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/GuideToThreading.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/GuideToUserInterfaceObjects.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/GuideToUserInterfaceObjects.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/GuideToWhereToLook.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/GuideToWhereToLook.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/GuideToWritingObjects.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/GuideToWritingObjects.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/doc/doxyfile.in" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/doc/doxyfile.in" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/examples/min.conan/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/examples/min.conan/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/examples/min.conan/min.conan.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/examples/min.conan/min.conan.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_api.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_api.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_argument.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_argument.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_atom.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_atom.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_attribute.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_attribute.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_attribute_impl.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_attribute_impl.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_buffer.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_buffer.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_buffer_impl.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_buffer_impl.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_catch.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_catch.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_dataspace.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_dataspace.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_dataspace_gain.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_dataspace_gain.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_dataspace_none.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_dataspace_none.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_dataspace_time.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_dataspace_time.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_dictionary.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_dictionary.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_doc.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_doc.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_event.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_event.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_flags.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_flags.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_impl.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_impl.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_inlet.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_inlet.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_limit.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_limit.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_logger.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_logger.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_message.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_message.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_notification.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_notification.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_object.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_object.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_object_components.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_object_components.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_object_wrapper.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_object_wrapper.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_operator_matrix.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_operator_matrix.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_operator_mc.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_operator_mc.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_operator_sample.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_operator_sample.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_operator_vector.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_operator_vector.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_outlet.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_outlet.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_patcher.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_patcher.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_path.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_path.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_port.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_port.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_queue.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_queue.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_string.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_string.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_symbol.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_symbol.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_texteditor.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_texteditor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_threadsafety.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_threadsafety.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_time.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_time.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_timer.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_timer.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/c74_min_unittest.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/c74_min_unittest.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/murmur/Murmur3.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/murmur/Murmur3.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/murmur/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/murmur/main.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/LICENSE.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/LICENSE.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/atomicops.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/atomicops.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/bench.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/bench.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/ext/1024cores/spscqueue.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/ext/1024cores/spscqueue.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/ext/folly/ProducerConsumerQueue.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/ext/folly/ProducerConsumerQueue.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/makefile" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc10/winbench-intel.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc10/winbench-intel.vcxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc10/winbench-intel.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc10/winbench-intel.vcxproj.filters" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc10/winbench.sln" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc10/winbench.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc10/winbench.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc10/winbench.vcxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc10/winbench.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc10/winbench.vcxproj.filters" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc12/winbench-intel.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc12/winbench-intel.vcxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc12/winbench-intel.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc12/winbench-intel.vcxproj.filters" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc12/winbench.sln" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc12/winbench.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc12/winbench.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc12/winbench.vcxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc12/winbench.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc12/winbench.vcxproj.filters" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc14/winbench-intel.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc14/winbench-intel.vcxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc14/winbench-intel.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc14/winbench-intel.vcxproj.filters" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc14/winbench.sln" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc14/winbench.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc14/winbench.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc14/winbench.vcxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc14/winbench.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/msvc14/winbench.vcxproj.filters" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/systemtime.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/systemtime.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/systemtime.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/benchmarks/systemtime.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/readerwritercircularbuffer.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/readerwritercircularbuffer.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/readerwriterqueue.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/readerwriterqueue.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/readerwriterqueueConfig.cmake.in" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/readerwriterqueueConfig.cmake.in" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/common/simplethread.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/common/simplethread.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/common/simplethread.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/common/simplethread.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/makefile" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc10/stabtest.sln" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc10/stabtest.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc10/stabtest.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc10/stabtest.vcxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc10/stabtest.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc10/stabtest.vcxproj.filters" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc12/stabtest.sln" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc12/stabtest.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc12/stabtest.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc12/stabtest.vcxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc12/stabtest.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/msvc12/stabtest.vcxproj.filters" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/stabtest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/stabtest/stabtest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/makefile" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/minitest.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/minitest.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc10/unittests.sln" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc10/unittests.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc10/unittests.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc10/unittests.vcxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc10/unittests.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc10/unittests.vcxproj.filters" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc12/unittests.sln" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc12/unittests.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc12/unittests.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc12/unittests.vcxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc12/unittests.vcxproj.filters" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/msvc12/unittests.vcxproj.filters" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/unittests.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/include/readerwriterqueue/tests/unittests/unittests.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/LICENSE.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/LICENSE.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/c74_jitter.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/c74_jitter.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/c74_max.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/c74_max.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/c74_msp.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/c74_msp.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/c74_ui.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/c74_ui.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/c74_ui_graphics.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/c74_ui_graphics.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/JitterAPI.framework/Versions/A/Resources/Info.plist" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/JitterAPI.framework/Versions/A/Resources/Info.plist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/JitterAPI.framework/Versions/A/Resources/JitterAPI.rsrc" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/JitterAPI.framework/Versions/A/Resources/JitterAPI.rsrc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.cpost.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.cpost.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.critical.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.critical.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.cubicspline.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.cubicspline.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.file.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.file.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.functor.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.functor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.cache.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.cache.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.chunk.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.chunk.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.common.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.common.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.context.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.context.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.context.view.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.context.view.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.draw.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.draw.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.drawinfo.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.drawinfo.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.ob3d.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.ob3d.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.pixelformat.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.pixelformat.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.procs.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.procs.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.support.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.gl.support.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.glext.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.glext.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.glext_nv.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.glext_nv.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.half.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.half.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.math.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.math.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.matrix.util.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.matrix.util.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.namespace.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.namespace.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.parallel.utils.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.parallel.utils.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.vecmath.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.vecmath.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.wglext.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/jit-includes/jit.wglext.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/MaxAPI.framework/Versions/A/Resources/English.lproj/InfoPlist.strings" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/MaxAPI.framework/Versions/A/Resources/English.lproj/InfoPlist.strings" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/MaxAPI.framework/Versions/A/Resources/Info.plist" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/MaxAPI.framework/Versions/A/Resources/Info.plist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/c74_linker_flags.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/c74_linker_flags.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/commonsyms.c" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/commonsyms.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/commonsyms_max4.c" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/commonsyms_max4.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/commonsyms_max4.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/commonsyms_max4.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/dummy.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/dummy.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/ext_byteorder.c" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/ext_byteorder.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/jpatcher_syms.c" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/jpatcher_syms.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/verinfo_win.rc" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/common/verinfo_win.rc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/commonsyms.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/commonsyms.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_assist.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_assist.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_atomarray.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_atomarray.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_atombuf.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_atombuf.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_atomic.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_atomic.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_backgroundtask.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_backgroundtask.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_boxstyle.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_boxstyle.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_byteorder.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_byteorder.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_charset.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_charset.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_critical.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_critical.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_default.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_default.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_dictionary.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_dictionary.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_drag.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_drag.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_dynamiccolor.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_dynamiccolor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_globalsymbol.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_globalsymbol.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_hashtab.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_hashtab.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_infer_system.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_infer_system.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_itm.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_itm.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_linklist.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_linklist.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_maxtypes.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_maxtypes.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_obex.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_obex.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_obex_util.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_obex_util.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_obstring.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_obstring.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_parameter.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_parameter.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_preferences.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_preferences.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_prefix_includes.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_prefix_includes.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_preprocessor.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_preprocessor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_proto_win.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_proto_win.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_quickmap.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_quickmap.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_symobject.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_symobject.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_sysfile.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_sysfile.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_sysmem.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_sysmem.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_sysparallel.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_sysparallel.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_sysprocess.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_sysprocess.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_syssem.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_syssem.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_sysshmem.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_sysshmem.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_systhread.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_systhread.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_systime.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_systime.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_time.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_time.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_timeline.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_timeline.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_typelist.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_typelist.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_xmltree.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/ext_xmltree.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/indexmap.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/indexmap.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/jdataview.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/jdataview.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/jgraphics.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/jgraphics.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/jpatcher_api.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/jpatcher_api.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/jpatcher_syms.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/jpatcher_syms.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/jpatcher_utils.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/jpatcher_utils.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/macho-prefix.pch" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/macho-prefix.pch" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/max_keydefs.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/max-includes/max_keydefs.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/MaxAudioAPI.framework/Versions/A/Resources/Info.plist" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/MaxAudioAPI.framework/Versions/A/Resources/Info.plist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/MaxAudioAPI.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/MaxAudioAPI.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/buffer.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/buffer.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/ext_buffer.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/ext_buffer.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/r_pfft.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/r_pfft.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/z_sampletype.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/c74support/msp-includes/z_sampletype.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/GetGitRevisionDescription.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/GetGitRevisionDescription.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/GetGitRevisionDescription.cmake.in" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/GetGitRevisionDescription.cmake.in" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/Info.plist.in" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/Info.plist.in" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/PkgInfo" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/PkgInfo" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/excludefromcollectives.json" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/excludefromcollectives.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/git-rev.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/git-rev.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/max-linker-flags.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/max-linker-flags.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/max-package.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/max-package.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/max-posttarget.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/max-posttarget.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/max-pretarget.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/max-pretarget.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/max-sdk-base/script/verinfo.rc.in" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/max-sdk-base/script/verinfo.rc.in" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/script/min-package.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/script/min-package.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/script/min-posttarget.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/script/min-posttarget.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/script/min-pretarget.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/script/min-pretarget.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/atom.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/atom.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/catch.hpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/catch.hpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/limit.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/limit.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/main.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/min-object-unittest.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/min-object-unittest.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_atoms.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_atoms.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_classes.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_classes.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_clock.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_clock.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_dictionary.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_dictionary.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_inlets.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_inlets.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_kernel.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_kernel.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_memory.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_memory.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_misc.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_misc.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_msp.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_msp.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_outlets.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_outlets.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_ui.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/mock/c74_mock_ui.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/object.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/object.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-api/test/symbol.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-api/test/symbol.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/.clang-format" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/.clang-format" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/.gitmodules" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/.gitmodules" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/.travis.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/.travis.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/Authors.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/Authors.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/License.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/License.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/ReadMe.md" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/ReadMe.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_adsr.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_adsr.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_allpass.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_allpass.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_circular_storage.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_circular_storage.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_dcblocker.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_dcblocker.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_delay.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_delay.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_easing.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_easing.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_filters.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_filters.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_generator.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_generator.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_interpolator.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_interpolator.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_limiter.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_limiter.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_math.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_math.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_onepole.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_onepole.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_oscillator.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_oscillator.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_saturation.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_saturation.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/include/c74_lib_sync.h" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/include/c74_lib_sync.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/Easing/EasingTargetOutput.m" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/Easing/EasingTargetOutput.m" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/Easing/Easing_test.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/Easing/Easing_test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/GeneratorTargetOutput.m" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/GeneratorTargetOutput.m" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/InterpolatorTargetOutput.m" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/InterpolatorTargetOutput.m" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/allpass/AllpassTargetOutput.m" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/allpass/AllpassTargetOutput.m" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/allpass/allpass_test.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/allpass/allpass_test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/circular_storage/circular_storage_test.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/circular_storage/circular_storage_test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/dcblocker/dcblocker_test.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/dcblocker/dcblocker_test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/delay/delay_test.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/delay/delay_test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/generator/generator_test.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/generator/generator_test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/interpolator/interpolator_test.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/interpolator/interpolator_test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/min-lib-unittest.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/min-lib-unittest.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/onepole/onepole_test.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/onepole/onepole_test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/oscillator/oscillator_test.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/oscillator/oscillator_test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/sync/sync_target_output.m" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/sync/sync_target_output.m" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../min-lib/test/sync/sync_test.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../min-lib/test/sync/sync_test.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../projects/jam.helios/jam.helios.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/../projects/jam.helios/jam.helios.cpp" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="2wUTGsgnJ0E3x2Sv8NIhqJIEvbx" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.color_swatches.executor": "Run",
+    "Python.generate_color_table.executor": "Run",
+    "Python.make_color_table.executor": "Run",
+    "Python.sort_maxref.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "helios-ilda-dev",
+    "last_opened_file_path": "/Users/janmech/Documents/Workspace/Xcode/jam/source/python-scripts",
+    "settings.editor.selected.configurable": "configurable.group.appearance"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="sort_maxref" type="PythonConfigurationType" factoryName="Python">
+      <module name="python-scripts" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.9" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/sort_maxref.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-348a24fa61fa-5312c7369657-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-251.23774.444" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="49572844-21c2-4338-8393-f495e756a6db" name="Changes" comment="" />
+      <created>1746095059848</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1746095059848</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/sort_maxref.py</url>
+          <line>27</line>
+          <option name="timeStamp" value="24" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
