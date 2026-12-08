@@ -1,27 +1,29 @@
-#include "jam.dmxusbpro.dmx_device.hpp"
+#include "jam.dmxusbpro.serial_connector.hpp"
 
 
-std::vector<std::string> & Connector::getDevicePaths() {
-    return this->m_device_paths;
+namespace jam::dmx {
+
+std::vector<std::string> SerialConnector::getDevicePaths() {
+    std::lock_guard<std::mutex> lock(_devices_lock);
+    return this->_device_paths;
 }
 
 
-std::vector<std::string> Connector::getDeviceNames(bool verbose, bool reload) {
-
+std::vector<std::string> SerialConnector::getDeviceNames(bool verbose, bool reload) {
+    const std::string        callout_prefix = "/dev/cu.";
     std::vector<std::string> device_names;
+    std::lock_guard<std::mutex> lock(_devices_lock);
 
-    if(this->m_device_paths.size() == 0 || reload) {
-        this->loadDevices();
+    if(this->_device_paths.size() == 0 || reload) {
+        this->_loadDevicesLocked();
     }
 
-    for (auto& device_path : this->m_device_paths) {
-        size_t           start_pos = device_path.find("/dev/");
-
-        if (std::string::npos == start_pos) {
+    for (auto& device_path : this->_device_paths) {
+        if (device_path.compare(0, callout_prefix.size(), callout_prefix) != 0) {
             continue;
         }
 
-        std::string      device_name = device_path.substr(8);
+        std::string      device_name = device_path.substr(callout_prefix.size());
         const std::regex enttec_rexex("^usbserial-EN[0-9]+");
 
         if (!std::regex_match(device_name, enttec_rexex) && !verbose) {
@@ -34,29 +36,28 @@ std::vector<std::string> Connector::getDeviceNames(bool verbose, bool reload) {
     return device_names;
 }
 
-void Connector::loadDevices() {
-    std::vector<std::string> serial_devices;
-    kern_return_t            kernResult;
-    io_iterator_t            serialPortIterator;
-
-    this->m_device_paths.clear();
-    kernResult = this->_findModems(&serialPortIterator);
-
-    if (KERN_SUCCESS != kernResult) {
-        goto exit;
-    }
-
-    kernResult = this->_getModemPaths(serialPortIterator, serial_devices);
-
-    if (KERN_SUCCESS != kernResult) {
-        goto exit;
-    }
-
- exit:
-    this->m_device_paths = serial_devices;
+void SerialConnector::loadDevices() {
+    std::lock_guard<std::mutex> lock(_devices_lock);
+    this->_loadDevicesLocked();
 }
 
-kern_return_t Connector::_findModems(io_iterator_t *matchingServices) {
+// Must be called with _devices_lock held.
+void SerialConnector::_loadDevicesLocked() {
+    std::vector<std::string> serial_devices;
+    io_iterator_t            serialPortIterator = IO_OBJECT_NULL;
+
+    if (KERN_SUCCESS == this->_findModems(&serialPortIterator)) {
+        this->_getModemPaths(serialPortIterator, serial_devices);
+    }
+
+    if (serialPortIterator != IO_OBJECT_NULL) {
+        IOObjectRelease(serialPortIterator);
+    }
+
+    this->_device_paths = serial_devices;
+}
+
+kern_return_t SerialConnector::_findModems(io_iterator_t *matchingServices) {
 
     kern_return_t          kernResult = KERN_FAILURE;
     CFMutableDictionaryRef classesToMatch;
@@ -75,7 +76,7 @@ kern_return_t Connector::_findModems(io_iterator_t *matchingServices) {
     }
 
     // Get an iterator across all matching devices.
-    kernResult = IOServiceGetMatchingServices(kIOMasterPortDefault, classesToMatch, matchingServices);
+    kernResult = IOServiceGetMatchingServices(kIOMainPortDefault,classesToMatch, matchingServices);
 
     if (KERN_SUCCESS != kernResult) {
         goto exit;
@@ -85,7 +86,7 @@ kern_return_t Connector::_findModems(io_iterator_t *matchingServices) {
     return kernResult;
 }
 
-kern_return_t Connector::_getModemPaths(io_iterator_t serialPortIterator,std::vector<std::string>& path_map) {
+kern_return_t SerialConnector::_getModemPaths(io_iterator_t serialPortIterator,std::vector<std::string>& path_map) {
     io_object_t   modemService;
     kern_return_t kernResult = KERN_FAILURE;
     char          bsdPath[1024];
@@ -131,7 +132,7 @@ kern_return_t Connector::_getModemPaths(io_iterator_t serialPortIterator,std::ve
     return kernResult;
 }
 
-int  Connector::openSerialPort(const std::string port_name, const speed_t baud_rate) {
+int  SerialConnector::openSerialPort(const std::string port_name, const speed_t baud_rate) {
 
     // check if device is already opened.
     if(this->isConnected(port_name)) {
@@ -151,7 +152,9 @@ int  Connector::openSerialPort(const std::string port_name, const speed_t baud_r
         goto fail;
     }
 
-    ioctl(fd, TIOCGETA, &options);
+    if (ioctl(fd, TIOCGETA, &options) == -1) {
+        goto fail;
+    }
 
     options.c_cflag &= ~PARENB;           // Clear parity bit, disabling parity (most common)
     options.c_cflag &= ~CSTOPB;           // Clear stop field, only one stop bit used in communication (most common)
@@ -173,7 +176,7 @@ int  Connector::openSerialPort(const std::string port_name, const speed_t baud_r
     // options.c_oflag &= ~OXTABS; // Prevent conversion of tabs to spaces (NOT PRESENT ON LINUX)
     // options.c_oflag &= ~ONOEOT; // Prevent removal of C-d chars (0x004) in output (NOT PRESENT ON LINUX)
 
-    options.c_cc[VTIME] = 1;    // Wait for up to 1s (10 deciseconds), returning as soon as any data is received.
+    options.c_cc[VTIME] = 1;    // Wait for up to 0.1s (1 decisecond), returning as soon as any data is received.
     options.c_cc[VMIN]  = 0;
 
     ioctl(fd, TIOCSETA, &options);
@@ -203,19 +206,25 @@ int  Connector::openSerialPort(const std::string port_name, const speed_t baud_r
         goto fail;
     }
 
-    // If successfull opened store termios options and file descriptor in maps
-    this->_addConnection(port_name, options, fd);
+    // If successfull opened store termios options and file descriptor in maps.
+    // Fails if another instance has opened the same port in the meantime.
+    if (!this->_addConnection(port_name, options, fd)) {
+        close(fd);
+        return -2;
+    }
     return fd;
 
  fail:
 
-    // Opening port faild: remove termios options and file descriptor from maps
-    this->_removeConenction(port_name);
+    // Opening port faild. Don't touch the connection map: the port may be registered by another instance.
+    if (fd >= 0) {
+        close(fd);
+    }
 
     return -1;
 }
 
-int  Connector::closeSerialPort(std::string port_name) {
+int  SerialConnector::closeSerialPort(std::string port_name) {
     int close_success = 0;
     int fd            = this->getFd(port_name);
 
@@ -225,33 +234,27 @@ int  Connector::closeSerialPort(std::string port_name) {
         close_success = close(fd);
 
         if(close_success != -1) {
-            this->_removeConenction(port_name);
+            this->_removeConnection(port_name);
         }
     }
 
     return close_success;
 }
 
-int  Connector::getFd(std::string port_name) {
-    int fd = -1;
+int  SerialConnector::getFd(std::string port_name) {
+    std::lock_guard<std::mutex> lock(_connections_lock);
+    auto connection = this->_connections.find(port_name);
 
-    if(this->isConnected(port_name)) {
-        fd = this->_connections[port_name].fid;
-    }
-
-    return fd;
+    return connection != this->_connections.end() ? connection->second.fid : -1;
 }
 
-bool Connector::isConnected(std::string port_name) {
-    this->connections_lock.lock();
+bool SerialConnector::isConnected(std::string port_name) {
+    std::lock_guard<std::mutex> lock(_connections_lock);
 
-    bool is_connected = this->_connections.find(port_name) != this->_connections.end();
-
-    this->connections_lock.unlock();
-    return is_connected;
+    return this->_connections.find(port_name) != this->_connections.end();
 }
 
-bool Connector::deviceExists(std::string port_name) {
+bool SerialConnector::deviceExists(std::string port_name) {
     std::vector<std::string> current_devices = this->getDeviceNames(true, true);
 
     return std::find(
@@ -261,12 +264,14 @@ bool Connector::deviceExists(std::string port_name) {
         ) != current_devices.end();
 }
 
-int  Connector::connectionState(std::string port_name) {
+int  SerialConnector::connectionState(std::string port_name) {
     int     fd    = this->getFd(port_name);
     termios options_stored;
     termios options_device;
 
-    this->_getSerialOptions(port_name, options_stored);
+    if (!this->_getSerialOptions(port_name, options_stored)) {
+        return ConnectionState::MISSING;
+    }
 
     if (tcgetattr(fd, &options_device) < 0 ) {
         return ConnectionState::MISSING;
@@ -282,35 +287,36 @@ int  Connector::connectionState(std::string port_name) {
         || options_stored.c_ispeed !=options_device.c_ispeed
         || options_stored.c_ospeed !=options_device.c_ospeed
         ) {
-            return ConnectionState::MODOFIED;
+            return ConnectionState::MODIFIED;
     }
 
     return ConnectionState::OK;
 }
 
-void Connector::_getSerialOptions(std::string port_name, termios &serial_option) {
-    if(this->isConnected(port_name)) {
-        serial_option = this->_connections[port_name].options;
+bool SerialConnector::_getSerialOptions(std::string port_name, termios &serial_option) {
+    std::lock_guard<std::mutex> lock(_connections_lock);
+    auto connection = this->_connections.find(port_name);
+
+    if (connection == this->_connections.end()) {
+        return false;
     }
+    serial_option = connection->second.options;
+    return true;
 }
 
-void Connector::_addConnection(const std::string port_name, const termios options, const int file_descriptor) {
+bool SerialConnector::_addConnection(const std::string port_name, const termios options, const int file_descriptor) {
     connection_t connection {
         options,
         file_descriptor
     };
 
-    this->connections_lock.lock();
-    this->_connections[port_name] = connection;
-    this->connections_lock.unlock();
+    std::lock_guard<std::mutex> lock(_connections_lock);
+    return this->_connections.emplace(port_name, connection).second;
 }
 
-void Connector::_removeConenction(const std::string port_name) {
-    this->connections_lock.lock();
-
-    if(this->_connections.find(port_name) != this->_connections.end()) {
-        this->_connections.erase(port_name);
-    }
-
-    this->connections_lock.unlock();
+void SerialConnector::_removeConnection(const std::string port_name) {
+    std::lock_guard<std::mutex> lock(_connections_lock);
+    this->_connections.erase(port_name);
 }
+
+} // namespace jam::dmx

@@ -2,44 +2,19 @@
 	"patcher" : 	{
 		"fileversion" : 1,
 		"appversion" : 		{
-			"major" : 8,
-			"minor" : 6,
-			"revision" : 1,
+			"major" : 9,
+			"minor" : 0,
+			"revision" : 6,
 			"architecture" : "x64",
 			"modernui" : 1
 		}
 ,
 		"classnamespace" : "box",
 		"openrect" : [ 183.0, 99.0, 882.0, 738.0 ],
-		"bglocked" : 0,
-		"openinpresentation" : 0,
-		"default_fontsize" : 12.0,
-		"default_fontface" : 0,
-		"default_fontname" : "Arial",
-		"gridonopen" : 1,
 		"gridsize" : [ 15.0, 15.0 ],
-		"gridsnaponopen" : 1,
-		"objectsnaponopen" : 1,
-		"statusbarvisible" : 2,
-		"toolbarvisible" : 1,
-		"lefttoolbarpinned" : 0,
-		"toptoolbarpinned" : 0,
-		"righttoolbarpinned" : 0,
-		"bottomtoolbarpinned" : 0,
-		"toolbars_unpinned_last_save" : 0,
-		"tallnewobj" : 0,
-		"boxanimatetime" : 200,
-		"enablehscroll" : 1,
-		"enablevscroll" : 1,
 		"devicewidth" : 882.0,
-		"description" : "",
-		"digest" : "",
-		"tags" : "",
-		"style" : "",
-		"subpatcher_template" : "",
 		"showrootpatcherontab" : 0,
 		"showontab" : 0,
-		"assistshowspatchername" : 0,
 		"boxes" : [ 			{
 				"box" : 				{
 					"fontname" : "Arial",
@@ -49,13 +24,13 @@
 					"numinlets" : 1,
 					"numoutlets" : 1,
 					"outlettype" : [ "" ],
-					"patching_rect" : [ 306.0, 280.0, 126.0, 22.0 ],
+					"patching_rect" : [ 306.0, 280.0, 143.0, 22.0 ],
 					"saved_object_attributes" : 					{
-						"filename" : "helpstarter.js",
+						"filename" : "jam.helpstarter.js",
 						"parameter_enable" : 0
 					}
 ,
-					"text" : "js helpstarter.js serial"
+					"text" : "js jam.helpstarter.js serial"
 				}
 
 			}
@@ -70,43 +45,18 @@
 					"patcher" : 					{
 						"fileversion" : 1,
 						"appversion" : 						{
-							"major" : 8,
-							"minor" : 6,
-							"revision" : 1,
+							"major" : 9,
+							"minor" : 0,
+							"revision" : 6,
 							"architecture" : "x64",
 							"modernui" : 1
 						}
 ,
 						"classnamespace" : "box",
-						"rect" : [ 100.0, 125.0, 882.0, 712.0 ],
-						"bglocked" : 0,
-						"openinpresentation" : 0,
+						"rect" : [ 112.0, 144.0, 882.0, 712.0 ],
 						"default_fontsize" : 13.0,
-						"default_fontface" : 0,
-						"default_fontname" : "Arial",
-						"gridonopen" : 1,
 						"gridsize" : [ 15.0, 15.0 ],
-						"gridsnaponopen" : 1,
-						"objectsnaponopen" : 1,
-						"statusbarvisible" : 2,
-						"toolbarvisible" : 1,
-						"lefttoolbarpinned" : 0,
-						"toptoolbarpinned" : 0,
-						"righttoolbarpinned" : 0,
-						"bottomtoolbarpinned" : 0,
-						"toolbars_unpinned_last_save" : 0,
-						"tallnewobj" : 0,
-						"boxanimatetime" : 200,
-						"enablehscroll" : 1,
-						"enablevscroll" : 1,
-						"devicewidth" : 0.0,
-						"description" : "",
-						"digest" : "",
-						"tags" : "",
-						"style" : "",
-						"subpatcher_template" : "",
 						"showontab" : 1,
-						"assistshowspatchername" : 0,
 						"boxes" : [ 							{
 								"box" : 								{
 									"hidden" : 1,
@@ -123,13 +73,13 @@
 , 							{
 								"box" : 								{
 									"bubble" : 1,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-43",
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 468.0, 334.0, 196.0, 25.0 ],
+									"patching_rect" : [ 468.0, 334.0, 189.0, 26.0 ],
 									"text" : "Send DMX data interval (ms)"
 								}
 
@@ -138,14 +88,14 @@
 								"box" : 								{
 									"bubble" : 1,
 									"bubblepoint" : 0.1,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-39",
 									"linecount" : 3,
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 467.0, 407.0, 319.0, 54.0 ],
+									"patching_rect" : [ 467.0, 407.0, 321.0, 57.0 ],
 									"text" : "If on, all discovered serial devices will me enabled in umenu and more verbose messages will be printed to the Max console,"
 								}
 
@@ -153,14 +103,14 @@
 , 							{
 								"box" : 								{
 									"bubble" : 1,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-40",
 									"linecount" : 2,
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 468.0, 363.0, 243.0, 40.0 ],
+									"patching_rect" : [ 468.0, 363.0, 240.0, 42.0 ],
 									"text" : "Continue sending DMX data after the connection has been closed."
 								}
 
@@ -168,13 +118,13 @@
 , 							{
 								"box" : 								{
 									"bubble" : 1,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-35",
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 278.0, 299.0, 221.0, 25.0 ],
+									"patching_rect" : [ 278.0, 299.0, 216.0, 26.0 ],
 									"text" : "Close the device connection."
 								}
 
@@ -182,13 +132,13 @@
 , 							{
 								"box" : 								{
 									"bubble" : 1,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-37",
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 316.0, 260.0, 241.0, 25.0 ],
+									"patching_rect" : [ 316.0, 260.0, 233.0, 26.0 ],
 									"text" : "Read serial number from the device."
 								}
 
@@ -196,13 +146,13 @@
 , 							{
 								"box" : 								{
 									"bubble" : 1,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-38",
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 330.0, 222.0, 241.0, 25.0 ],
+									"patching_rect" : [ 330.0, 222.0, 236.0, 26.0 ],
 									"text" : "Read configuration from the device"
 								}
 
@@ -211,7 +161,7 @@
 								"box" : 								{
 									"border" : 0,
 									"fontface" : 0,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-33",
 									"maxclass" : "markup",
@@ -219,7 +169,15 @@
 									"numoutlets" : 1,
 									"outlettype" : [ "" ],
 									"patching_rect" : [ 227.0, 463.0, 141.0, 19.0 ],
-									"text" : "DMX <b>channel controls</b>"
+									"saved_attribute_attributes" : 									{
+										"textcolor" : 										{
+											"expression" : "themecolor.live_control_fg_off"
+										}
+
+									}
+,
+									"text" : "DMX <b>channel controls</b>",
+									"textcolor" : [ 0.85, 0.85, 0.85, 1.0 ]
 								}
 
 							}
@@ -227,7 +185,7 @@
 								"box" : 								{
 									"border" : 0,
 									"fontface" : 0,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-32",
 									"maxclass" : "markup",
@@ -235,27 +193,35 @@
 									"numoutlets" : 1,
 									"outlettype" : [ "" ],
 									"patching_rect" : [ 91.0, 467.0, 87.0, 20.0 ],
-									"text" : "DMX <b>master </b>"
+									"saved_attribute_attributes" : 									{
+										"textcolor" : 										{
+											"expression" : "themecolor.live_control_fg_off"
+										}
+
+									}
+,
+									"text" : "DMX <b>master </b>",
+									"textcolor" : [ 0.85, 0.85, 0.85, 1.0 ]
 								}
 
 							}
 , 							{
 								"box" : 								{
 									"bubble" : 1,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-27",
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 528.0, 489.0, 167.0, 25.0 ],
+									"patching_rect" : [ 528.0, 489.0, 165.0, 26.0 ],
 									"text" : "Controll DMX Channels"
 								}
 
 							}
 , 							{
 								"box" : 								{
-									"bgcolor" : [ 1.0, 0.788235, 0.470588, 1.0 ],
+									"bgcolor" : [ 0.9, 0.65, 0.05, 1.0 ],
 									"fontname" : "Arial Bold",
 									"hint" : "",
 									"id" : "obj-28",
@@ -268,6 +234,13 @@
 									"parameter_enable" : 0,
 									"patching_rect" : [ 497.0, 491.0, 20.0, 20.0 ],
 									"rounded" : 60.0,
+									"saved_attribute_attributes" : 									{
+										"bgcolor" : 										{
+											"expression" : "themecolor.lesson_step_circle"
+										}
+
+									}
+,
 									"text" : "4",
 									"textcolor" : [ 0.34902, 0.34902, 0.34902, 1.0 ]
 								}
@@ -394,14 +367,14 @@
 , 							{
 								"box" : 								{
 									"bubble" : 1,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-19",
 									"linecount" : 2,
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 372.0, 536.0, 292.0, 40.0 ],
+									"patching_rect" : [ 372.0, 536.0, 282.0, 42.0 ],
 									"text" : "attributes define DMX channels to be controlled by a normalized signal (0. - 1.)"
 								}
 
@@ -409,20 +382,20 @@
 , 							{
 								"box" : 								{
 									"bubble" : 1,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-41",
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 583.0, 158.0, 107.0, 25.0 ],
+									"patching_rect" : [ 583.0, 158.0, 105.0, 26.0 ],
 									"text" : "Start audio"
 								}
 
 							}
 , 							{
 								"box" : 								{
-									"bgcolor" : [ 1.0, 0.788235, 0.470588, 1.0 ],
+									"bgcolor" : [ 0.9, 0.65, 0.05, 1.0 ],
 									"fontname" : "Arial Bold",
 									"hint" : "",
 									"id" : "obj-42",
@@ -435,6 +408,13 @@
 									"parameter_enable" : 0,
 									"patching_rect" : [ 553.0, 161.0, 20.0, 20.0 ],
 									"rounded" : 60.0,
+									"saved_attribute_attributes" : 									{
+										"bgcolor" : 										{
+											"expression" : "themecolor.lesson_step_circle"
+										}
+
+									}
+,
 									"text" : "3",
 									"textcolor" : [ 0.34902, 0.34902, 0.34902, 1.0 ]
 								}
@@ -455,14 +435,14 @@
 								"box" : 								{
 									"bubble" : 1,
 									"bubbleside" : 3,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-17",
 									"linecount" : 3,
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 76.0, 577.0, 137.5, 54.0 ],
+									"patching_rect" : [ 76.0, 577.0, 135.0, 57.0 ],
 									"text" : "Connection status. \n1: connected\n0: disconnected"
 								}
 
@@ -477,14 +457,14 @@
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 56.0, 263.0, 102.0, 40.0 ],
+									"patching_rect" : [ 55.0, 244.0, 102.0, 40.0 ],
 									"text" : "Open a device"
 								}
 
 							}
 , 							{
 								"box" : 								{
-									"bgcolor" : [ 1.0, 0.788235, 0.470588, 1.0 ],
+									"bgcolor" : [ 0.9, 0.65, 0.05, 1.0 ],
 									"fontname" : "Arial Bold",
 									"hint" : "",
 									"id" : "obj-15",
@@ -495,8 +475,15 @@
 									"numoutlets" : 3,
 									"outlettype" : [ "", "", "int" ],
 									"parameter_enable" : 0,
-									"patching_rect" : [ 29.0, 263.0, 20.0, 20.0 ],
+									"patching_rect" : [ 96.0, 291.0, 20.0, 20.0 ],
 									"rounded" : 60.0,
+									"saved_attribute_attributes" : 									{
+										"bgcolor" : 										{
+											"expression" : "themecolor.lesson_step_circle"
+										}
+
+									}
+,
 									"text" : "2",
 									"textcolor" : [ 0.34902, 0.34902, 0.34902, 1.0 ]
 								}
@@ -505,21 +492,21 @@
 , 							{
 								"box" : 								{
 									"bubble" : 1,
-									"fontname" : "Arial",
+									"fontname" : "Lato Light",
 									"fontsize" : 13.0,
 									"id" : "obj-9",
 									"linecount" : 4,
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 87.0, 131.0, 391.0, 69.0 ],
-									"text" : "Get a lst of connected devices and populate a umenu.\n\n(By default only dvices following the ENTTEC USB DMX Pro naming convention will we enabled.)"
+									"patching_rect" : [ 85.0, 128.5, 381.0, 73.0 ],
+									"text" : "Get a list of connected devices and populate a umenu.\n\n(By default only dvices following the ENTTEC USB DMX Pro naming convention will we enabled.)"
 								}
 
 							}
 , 							{
 								"box" : 								{
-									"bgcolor" : [ 1.0, 0.788235, 0.470588, 1.0 ],
+									"bgcolor" : [ 0.9, 0.65, 0.05, 1.0 ],
 									"fontname" : "Arial Bold",
 									"hint" : "",
 									"id" : "obj-25",
@@ -532,6 +519,13 @@
 									"parameter_enable" : 0,
 									"patching_rect" : [ 62.0, 155.0, 20.0, 20.0 ],
 									"rounded" : 60.0,
+									"saved_attribute_attributes" : 									{
+										"bgcolor" : 										{
+											"expression" : "themecolor.lesson_step_circle"
+										}
+
+									}
+,
 									"text" : "1",
 									"textcolor" : [ 0.34902, 0.34902, 0.34902, 1.0 ]
 								}
@@ -709,7 +703,7 @@
 , 							{
 								"box" : 								{
 									"id" : "obj-8",
-									"items" : [ "(Select Interface)", ",", "URT1", ",", "BLTH", ",", "URT2", ",", "Bluetooth-Incoming-Port" ],
+									"items" : [ "(Select Interface)", ",", "(debug-console)", ",", "(Bluetooth-Incoming-Port)" ],
 									"maxclass" : "umenu",
 									"numinlets" : 1,
 									"numoutlets" : 3,
@@ -941,11 +935,7 @@
 ,
 					"patching_rect" : [ 10.0, 85.0, 50.0, 22.0 ],
 					"saved_object_attributes" : 					{
-						"description" : "",
-						"digest" : "",
-						"fontsize" : 13.0,
-						"globalpatchername" : "",
-						"tags" : ""
+						"fontsize" : 13.0
 					}
 ,
 					"text" : "p basic",
@@ -959,13 +949,13 @@
 					"filename" : "helpname.js",
 					"id" : "obj-4",
 					"ignoreclick" : 1,
-					"jsarguments" : [ "serial" ],
+					"jsarguments" : [ "jam.dmxusbpro~" ],
 					"maxclass" : "jsui",
 					"numinlets" : 1,
 					"numoutlets" : 1,
 					"outlettype" : [ "" ],
 					"parameter_enable" : 0,
-					"patching_rect" : [ 10.0, 10.0, 305.0, 55.0 ]
+					"patching_rect" : [ 10.0, 10.0, 354.32000732421875, 57.599853515625 ]
 				}
 
 			}
@@ -980,55 +970,22 @@
 					"patcher" : 					{
 						"fileversion" : 1,
 						"appversion" : 						{
-							"major" : 8,
-							"minor" : 6,
-							"revision" : 1,
+							"major" : 9,
+							"minor" : 0,
+							"revision" : 6,
 							"architecture" : "x64",
 							"modernui" : 1
 						}
 ,
 						"classnamespace" : "box",
 						"rect" : [ 0.0, 26.0, 882.0, 712.0 ],
-						"bglocked" : 0,
-						"openinpresentation" : 0,
-						"default_fontsize" : 12.0,
-						"default_fontface" : 0,
-						"default_fontname" : "Arial",
-						"gridonopen" : 1,
 						"gridsize" : [ 15.0, 15.0 ],
-						"gridsnaponopen" : 1,
-						"objectsnaponopen" : 1,
-						"statusbarvisible" : 2,
-						"toolbarvisible" : 1,
-						"lefttoolbarpinned" : 0,
-						"toptoolbarpinned" : 0,
-						"righttoolbarpinned" : 0,
-						"bottomtoolbarpinned" : 0,
-						"toolbars_unpinned_last_save" : 0,
-						"tallnewobj" : 0,
-						"boxanimatetime" : 200,
-						"enablehscroll" : 1,
-						"enablevscroll" : 1,
-						"devicewidth" : 0.0,
-						"description" : "",
-						"digest" : "",
-						"tags" : "",
-						"style" : "",
-						"subpatcher_template" : "",
 						"showontab" : 1,
-						"assistshowspatchername" : 0,
 						"boxes" : [  ],
 						"lines" : [  ]
 					}
 ,
 					"patching_rect" : [ 205.0, 205.0, 50.0, 22.0 ],
-					"saved_object_attributes" : 					{
-						"description" : "",
-						"digest" : "",
-						"globalpatchername" : "",
-						"tags" : ""
-					}
-,
 					"text" : "p ?",
 					"varname" : "q_tab"
 				}
@@ -1043,18 +1000,19 @@
 				"implicit" : 1
 			}
 , 			{
-				"name" : "helpstarter.js",
-				"bootpath" : "C74:/help/resources",
-				"type" : "TEXT",
-				"implicit" : 1
-			}
-, 			{
 				"name" : "jam.dmxusbpro~.mxo",
 				"type" : "iLaX"
 			}
 , 			{
 				"name" : "jam.helpdetails.js",
-				"bootpath" : "~/Documents/Max 8/Packages/jam/javascript",
+				"bootpath" : "~/Documents/Workspace/Xcode/jam/javascript",
+				"patcherrelativepath" : "../javascript",
+				"type" : "TEXT",
+				"implicit" : 1
+			}
+, 			{
+				"name" : "jam.helpstarter.js",
+				"bootpath" : "~/Documents/Workspace/Xcode/jam/javascript",
 				"patcherrelativepath" : "../javascript",
 				"type" : "TEXT",
 				"implicit" : 1
