@@ -14,7 +14,8 @@ include(${C74_MIN_API_DIR}/script/min-pretarget.cmake)
 #############################################################
 
 
-include_directories( 
+# SYSTEM: don't report warnings from the Max SDK / min-api headers
+include_directories(SYSTEM
 	"${C74_INCLUDES}"
 )
 
@@ -22,9 +23,9 @@ include_directories(
 set( SOURCE_FILES
 	${PROJECT_NAME}.cpp
     ${PROJECT_NAME}.hpp
-    ../jam.dmxusbpro.connector/jam.dmxusbpro.connector.hpp
-    ../jam.dmxusbpro.connector/jam.dmxusbpro.connector_impl.cpp
-    ../jam.dmxusbpro.connector/jam.dmxusbpro.connector_impl.hpp
+    jam.dmxusbpro.serial_connector.cpp
+    jam.dmxusbpro.serial_connector.hpp
+    ../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_interface.hpp
 )
 
 
@@ -37,17 +38,11 @@ add_library(
 
 # --- Link macOS Frameworks ---
 
-find_library(CORE_FOUNDATION CoreFoundation REQUIRED)
-find_library(IO_KIT IOKit REQUIRED)
-
-target_link_libraries(${PROJECT_NAME} PRIVATE 
-    ${CORE_FOUNDATION} 
-    ${IO_KIT} 
-)
-
-# This forces the frameworks into the 'Link Binary With Libraries' UI section
-set_target_properties(${PROJECT_NAME} PROPERTIES 
-    XCODE_LINK_BUILD_PHASE_MODE KNOWN_LOCATION
+# Link by name, so the frameworks are always taken from the current SDK.
+# (find_library() caches absolute SDK paths, which break when Xcode is updated.)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    "-framework CoreFoundation"
+    "-framework IOKit"
 )
 
 include(${C74_MIN_API_DIR}/script/min-posttarget.cmake)

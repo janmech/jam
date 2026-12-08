@@ -24,11 +24,13 @@
 #include <unistd.h>
 #include <unordered_map>
 #include <vector>
-#include "jam.dmxusbpro.connector.hpp"
+#include "../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_interface.hpp"
 
 
-/// Concrete Connector. Only compiled into the jam.dmxusbpro.manager extension.
-class ConnectorImpl final : public Connector {
+namespace jam::dmx {
+
+/// Concrete SerialConnectorInterface. Only compiled into the jam.dmxusbpro.manager extension.
+class SerialConnector final : public SerialConnectorInterface {
 
     typedef struct {
         termios options;
@@ -39,16 +41,14 @@ class ConnectorImpl final : public Connector {
 
     public:
 
-        static ConnectorImpl & get() {
-            static ConnectorImpl instance;
+        static SerialConnector & get() {
+            static SerialConnector instance;
 
             return instance;
         }
 
-        std::mutex       connections_lock;
-
         void loadDevices();
-        std::vector<std::string>&getDevicePaths();
+        std::vector<std::string> getDevicePaths();
 
         bool deviceExists(std::string port_name) override;
         std::vector<std::string> getDeviceNames(bool verbose, bool reload = false) override;
@@ -59,13 +59,20 @@ class ConnectorImpl final : public Connector {
         int connectionState(std::string port_name) override;
 
     private:
-        ConnectorImpl() {};
+        SerialConnector() {};
 
-        std::vector<std::string> m_device_paths;
+        // Called concurrently by all instances, from Max threads and I/O threads
+        std::mutex _devices_lock;     // guards _device_paths
+        std::mutex _connections_lock; // guards _connections
+
+        std::vector<std::string> _device_paths;
         connection_map_t _connections;
+        void _loadDevicesLocked();
         kern_return_t _findModems(io_iterator_t *matchingServices);
         kern_return_t _getModemPaths(io_iterator_t serialPortIterator, std::vector<std::string>& path_map);
-        void _addConnection(std::string port_name, termios options, int file_descriptor);
-        void _removeConenction(std::string port_name);
-        void _getSerialOptions(std::string port_name, termios &serial_options);
+        bool _addConnection(std::string port_name, termios options, int file_descriptor);
+        void _removeConnection(std::string port_name);
+        bool _getSerialOptions(std::string port_name, termios &serial_options);
 };
+
+} // namespace jam::dmx

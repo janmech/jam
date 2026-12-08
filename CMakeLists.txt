@@ -67,6 +67,10 @@ if (APPLE)
     endfunction()
 
     jam_set_deployment_target(${CMAKE_CURRENT_SOURCE_DIR})
+
+    # The project-level build settings (inherited by generator targets like ALL_BUILD and ZERO_CHECK)
+    # use the value of CMAKE_OSX_DEPLOYMENT_TARGET in this directory, which the subprojects forced to 10.11.
+    set(CMAKE_OSX_DEPLOYMENT_TARGET ${JAM_OSX_DEPLOYMENT_TARGET} CACHE STRING "Minimum OS X deployment version" FORCE)
 endif ()
 
 # Comment the line below if you want automatic cmake regneration enabled

@@ -12,15 +12,19 @@ include(${C74_MIN_API_DIR}/script/min-pretarget.cmake)
 #############################################################
 
 
-include_directories( 
+# SYSTEM: don't report warnings from the Max SDK / min-api headers
+include_directories(SYSTEM
 	"${C74_INCLUDES}"
 )
 
 
 set( SOURCE_FILES
 	${PROJECT_NAME}.cpp
-    # Interface only: the implementation lives in jam.dmxusbpro.manager
-    ../jam.dmxusbpro.connector/jam.dmxusbpro.connector.hpp
+    # Serial connector interface only: the implementation lives in jam.dmxusbpro.manager
+    ../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_interface.hpp
+    ../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_access.hpp
+    ../jam.dmxusbpro.common/jam.dmxusbpro.common.cpp
+    ../jam.dmxusbpro.common/jam.dmxusbpro.common.hpp
     ../jam.helper/attribute_args_helper.cpp
     ../jam.helper/attribute_args_helper.hpp
 )

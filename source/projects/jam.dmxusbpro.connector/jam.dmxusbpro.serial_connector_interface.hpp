@@ -1,7 +1,7 @@
 #pragma once
 
 #include <string>
-#include <termios.h> // speed_t
+#include <termios.h>
 #include <vector>
 
 
@@ -20,23 +20,28 @@
 #define TO_OUTLET_2                          0x01
 #define TO_OUTLET_3                          0x02
 #define TO_OUTLET_DUMPOUT                    0x03
+#define TO_CONNECTION_LOST                   0xFC
+#define TO_MAX_CONSOLE_ERROR                 0xFD
 #define TO_MAX_CONSOLE_WARN                  0xFE
 #define TO_MAX_CONSOLE                       0xFF
 #define RESPONSE_TIMEOUT                     250
 
-// TODO: this should be in namespace jam::dmx
 
-/// Abstract interface to the serial connection registry.
+namespace jam::dmx {
+
+/// Abstract interface to the serial connector: opens, configures and closes the serial ports,
+/// and keeps track of which ports are open. One instance is shared by all jam.dmxusbpro(~) objects,
+/// so a port can't be opened by two objects at the same time.
 ///
-/// The only implementation (ConnectorImpl) lives in the jam.dmxusbpro.manager extension.
-/// The externals obtain a Connector* from the manager via typedmess(..., "get_connector")
+/// The only implementation (SerialConnector) lives in the jam.dmxusbpro.manager extension.
+/// The externals obtain a SerialConnectorInterface* from the manager via typedmess(..., "get_connector")
 /// and only ever call through this interface. Because all methods are virtual, every call
 /// is dispatched through the vtable of the manager's instance into the manager's own code,
 /// so the externals don't need to link the implementation (or IOKit/CoreFoundation).
 ///
 /// ABI note: the externals and the manager must agree on the order of the virtual methods.
 /// Only append new methods at the end, and rebuild all three binaries after changing this file.
-class Connector {
+class SerialConnectorInterface {
 
     public:
 
@@ -46,8 +51,8 @@ class Connector {
             MODIFIED
         };
 
-        Connector(const Connector&) = delete;
-        Connector& operator=(const Connector&) = delete;
+        SerialConnectorInterface(const SerialConnectorInterface&) = delete;
+        SerialConnectorInterface& operator=(const SerialConnectorInterface&) = delete;
 
         virtual bool deviceExists(std::string port_name) = 0;
         virtual std::vector<std::string> getDeviceNames(bool verbose, bool reload = false) = 0;
@@ -58,8 +63,10 @@ class Connector {
         virtual int connectionState(std::string port_name) = 0;
 
     protected:
-        Connector() = default;
+        SerialConnectorInterface() = default;
 
         // The instance is owned by the manager and must never be deleted through this interface.
-        virtual ~Connector() = default;
+        virtual ~SerialConnectorInterface() = default;
 };
+
+} // namespace jam::dmx

@@ -4,7 +4,7 @@
 #include <mutex>
 #include <string>
 #include <vector>
-#include "../jam.dmxusbpro.connector/jam.dmxusbpro.connector.hpp"
+#include "../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_interface.hpp"
 
 
 
@@ -14,7 +14,7 @@
 typedef struct _jam_dmxdm
 {
     c74::max::t_object s_obj;     // t_object header
-    Connector * _connector = nullptr;
+    jam::dmx::SerialConnectorInterface * _connector = nullptr;
     
 } t_jam_dmxdm;
 #endif //jam_dmxusbpro_manager_h
