@@ -24,6 +24,7 @@ namespace jam::helios {
     
     
     using lpvec = std::vector<laser_point_t>;
+    using cpvec = std::vector<coord_point_t>;
     
     class FrameMaker {
         
@@ -57,6 +58,13 @@ namespace jam::helios {
         lpvec interpolatePoints(lpvec &in_laser_points);
         
         void setSegmentSize(number segment_size);
+        
+        lpvec _makeRectangle(
+                             coord_point_t tl,
+                             coord_point_t br,
+                             number rnd, // corner roundness
+                             int segments = 10
+                             );
         
         
     protected:

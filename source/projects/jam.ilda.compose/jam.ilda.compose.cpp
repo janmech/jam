@@ -1263,6 +1263,7 @@ public:
         }
         
     };
+    
     message<>pen {
         this, "pen", "Set the pen position for wryting text. <br/>The message <m>pen</m> followed by 2 floats will set the writing position.<br/>The message <m>pen up</m> or <m>pen down</m> will move the writing position one line up or down respectively.",
         MIN_FUNCTION {
@@ -1459,7 +1460,7 @@ public:
     };
     
     message<threadsafe::no>rect {
-        this, "rect", "Draw a rectangle into a frame.",
+        this, "rect", "Draw a rectangle into a frame with x1 y1 = bottom left and x2 y2 top right",
         MIN_FUNCTION {
                 // rect x_topleft y_topleft x_bottomright y_bottomright r g b corner-radius segment
             if(args.size() < 4) {

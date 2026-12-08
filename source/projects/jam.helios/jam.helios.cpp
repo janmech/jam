@@ -578,32 +578,6 @@ public:
         }
     };
     
-    message<threadsafe::no> circle {
-        this, "circle", "Project a circle at position x/y with radus r",
-        MIN_FUNCTION {
-            if(args.size() < 2) {
-                return {};
-            }
-            number r = 0.3;
-            if (args.size() >= 3) {
-                r = std::clamp((number)args[2], 0., 1.);
-            }
-            number x = std::clamp((number)args[0], -1., 1.);
-            number y = std::clamp((number)args[1], -1., 1.) * -1.;
-            coord_point_t center = {x, y};
-            coord_point_t  radius = {r, r};
-            this->_setFramePoints(this->_frame_maker.makeEllipsePoints(center, radius));
-            
-            {
-                std::lock_guard lock(_edit_frame_lock);
-                this->_processFramePointsAndFillFrame(this->_edit_frame);
-            }
-           
-            this->_drawFrame();
-            return {};
-        }
-    };
-    
     message<threadsafe::no> line {
         this, "line", "Project a line with from x1/y1 to x2/y2",
         MIN_FUNCTION {
@@ -631,6 +605,145 @@ public:
             
             
         
+            return {};
+        }
+    };
+    
+    message<threadsafe::no> circle {
+        this, "circle", "Project a circle at position x/y with radus r",
+        MIN_FUNCTION {
+            if(args.size() < 2) {
+                return {};
+            }
+            number r = 0.3;
+            if (args.size() >= 3) {
+                r = std::clamp((number)args[2], 0., 1.);
+            }
+            number x = std::clamp((number)args[0], -1., 1.);
+            number y = std::clamp((number)args[1], -1., 1.) * -1.;
+            coord_point_t center = {x, y};
+            coord_point_t  radius = {r, r};
+            this->_setFramePoints(this->_frame_maker.makeEllipsePoints(center, radius));
+            
+            {
+                std::lock_guard lock(_edit_frame_lock);
+                this->_processFramePointsAndFillFrame(this->_edit_frame);
+            }
+           
+            this->_drawFrame();
+            return {};
+        }
+    };
+    
+    message<threadsafe::no> ellipse {
+        this, "ellipse", "Project an ellipse at position x/y with radus r1 and r2",
+        MIN_FUNCTION {
+            if(args.size() < 4) {
+                return {};
+            }
+            
+            number x = std::clamp((number)args[0], -1., 1.);
+            number y = std::clamp((number)args[1], -1., 1.) * -1.;
+            number r1 = std::clamp((number)args[2], -1., 1.);
+            number r2 = std::clamp((number)args[3], -1., 1.);
+            
+            coord_point_t center = {x, y};
+            coord_point_t  radius = {r1, r2};
+            this->_setFramePoints(this->_frame_maker.makeEllipsePoints(center, radius));
+            
+            {
+                std::lock_guard lock(_edit_frame_lock);
+                this->_processFramePointsAndFillFrame(this->_edit_frame);
+            }
+           
+            this->_drawFrame();
+            return {};
+        }
+    };
+    
+    message<threadsafe::no>rect {
+        this, "rect", "Draw a rectangle into a frame with x1 y1 = bottom left and x2 y2 top right",
+        MIN_FUNCTION {
+                // TODO: Add roubnded corners
+                // rect x_topleft y_topleft x_bottomright y_bottomright r g b corner-radius segment
+            if(args.size() < 4) {
+                cwarn << "missing argument for message 'rect'" << endl;
+                return {};
+            }
+            coord_point_t bottom_left = {
+                std::clamp((number)args[0], -1., 1.) * -1.,
+                std::clamp((number)args[1], -1., 1.) // * -1.
+            };
+            
+            coord_point_t top_right = {
+                std::clamp((number)args[2], -1., 1.) * -1.,
+                std::clamp((number)args[3], -1., 1.) //* -1.
+            };
+            
+            lpvec rect_points = this->_frame_maker._makeRectangle(bottom_left, top_right, 0);
+            
+            this->_setFramePoints(rect_points);
+            
+            {
+                std::lock_guard lock(_edit_frame_lock);
+                this->_processFramePointsAndFillFrame(this->_edit_frame);
+            }
+           
+            this->_drawFrame();
+            
+            return {};
+        }
+    };
+    
+    message<threadsafe::no>bezier {
+        this, "bezier", "Draw a cubic bezier curve into a frame",
+        MIN_FUNCTION {
+                //besier x_start y_start x_c1 y_c1 x_c2 y_c2 x_end y_end
+            if(args.size() < 8) {
+                cwarn << "missing argument for message 'bezier'" << endl;
+                return {};
+            }
+           
+                // start point
+            coord_point_t start = {
+                std::clamp<number>((number)args[0] ,-1., 1.),
+                std::clamp<number>((number)args[1] ,-1., 1.)
+            };
+            
+                // control point 1
+            coord_point_t c1 = {
+                std::clamp<number>((number)args[2] ,-1., 1.),
+                std::clamp<number>((number)args[3] ,-1., 1.)
+            };
+            
+                // control point 2
+            coord_point_t c2 = {
+                std::clamp<number>((number)args[4] ,-1., 1.),
+                std::clamp<number>((number)args[5] ,-1., 1.)
+            };
+            
+                // end point
+            coord_point_t end = {
+                std::clamp<number>((number)args[6] ,-1., 1.),
+                std::clamp<number>((number)args[7] ,-1., 1.)
+            };
+            // TODO: continue here
+            
+//            int seg = 50;
+//            if(args.size() >= 9) {
+//                seg = (int)args[8];
+//                seg = (seg < 3) ? 3 : seg;
+//                seg = (seg > 200) ? 200 : seg;
+//            }
+//
+//            VecDataPoints points = this->_makeCubeBezier(start, c1, c2, end, seg);
+//            this->_addDataPointsToEditDataSet(points);
+//            this->_ilda_frames[this->_edit_frame] = this->_data_sets[this->_edit_frame].toIldaFrame();
+//            this->_updateFrameHeaders();
+//            this->_getStructPointer()->setInstanceFile(this->_instance_id, this->_ilda_frames, std::string(""));
+//            this->_updateOutlets();
+//
+            
             return {};
         }
     };
