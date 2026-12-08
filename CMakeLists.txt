@@ -45,5 +45,29 @@ foreach (project_dir ${PROJECT_DIRS})
     endif ()
 endforeach ()
 
+
+# min-api and max-sdk-base force CMAKE_OSX_DEPLOYMENT_TARGET to 10.11 (CACHE FORCE in their
+# pretarget scripts), which current Xcode no longer accepts (minimum is 12.0).
+# Override it per target after all projects have been generated, without patching the submodules.
+if (APPLE)
+    set(JAM_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "macOS deployment target for all jam targets")
+
+    function(jam_set_deployment_target dir)
+        get_property(dir_targets DIRECTORY ${dir} PROPERTY BUILDSYSTEM_TARGETS)
+        foreach (target ${dir_targets})
+            set_target_properties(${target} PROPERTIES
+                XCODE_ATTRIBUTE_MACOSX_DEPLOYMENT_TARGET ${JAM_OSX_DEPLOYMENT_TARGET}
+            )
+        endforeach ()
+
+        get_property(sub_dirs DIRECTORY ${dir} PROPERTY SUBDIRECTORIES)
+        foreach (sub_dir ${sub_dirs})
+            jam_set_deployment_target(${sub_dir})
+        endforeach ()
+    endfunction()
+
+    jam_set_deployment_target(${CMAKE_CURRENT_SOURCE_DIR})
+endif ()
+
 # Comment the line below if you want automatic cmake regneration enabled
 set(CMAKE_SUPPRESS_REGENERATION true)
