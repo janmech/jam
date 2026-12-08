@@ -4,8 +4,8 @@
 	"version" : "2.0-dev",
 	"author" : "Jan Mech",
 	"authors" : [],
-	"description" : "A collection of oblects to control DMX and ILDA capable devices",
-	"tags" : [ "DMX", "ILDA", "laser", "lighting"],
+	"description" : "Objects to control DMX devices with the ENTTEC DMX USB Pro interface",
+	"tags" : [ "DMX", "lighting"],
 	"website" : "https://janmech.net",
 	"extends" : "",
 	"extensible" : 0,
@@ -14,7 +14,7 @@
 	"os" : {
 		"macintosh" : {
 			"platform" : [ "x64", "aarch64" ],
-			"min_version" : "10.15"
+			"min_version" : "12.0"
 		}
 	},
 	"package_extra" : {
@@ -22,10 +22,10 @@
 		"copyright" : "Copyright (c) 2025 Jan Mech - The MIT Lisence"
 	},
 	"filelist" : 	{
-		"externals" : [ "jam.dmxusbpro.mxo", "jam.dmxusbpro~.mxo", "jam.helios.mxo", "jam.ilda.file.mxo", "jam.ilda.jit.gl.sketch.mxo", "jam.ilda.compose.mxo"],
-		"extentions": ["jam.dmxusbpro.manager.mxo", "jam.ilda.manager.mxo"],
-		"help" : [ "jam.dmxusbpro.maxhelp", "jam.dmxusbpro~.maxhelp", "jam.ilda.file.maxhelp", "jam.ilda.dict.maxhelp" ],
-		"javascript" : [],
-		"docs" : ["jam.dmxusbpro.maxref.xml", "jam.dmxusbpro~.maxref.xml", "jam.helios.maxref.maxref.xml", "jam.ilda.file.maxref.xml", "jam.ilda.jit.gl.sketch.maxref.xml", "jam.ilda.compose.maxref.xml", "topics/01_jam_topic.maxvig.xml", "topics/02_jam_ilda_topic.maxvig.xml", "03_ilda_file_references.maxvig.xml", "topics/04_jam_color_palette.maxvig.xml" ]
+		"externals" : [ "jam.dmxusbpro.mxo", "jam.dmxusbpro~.mxo"],
+		"extensions": ["jam.dmxusbpro.manager.mxo"],
+		"help" : [ "jam.dmxusbpro.maxhelp", "jam.dmxusbpro~.maxhelp" ],
+		"javascript" : [ "jam.helpdetails.js", "jam.helpstarter.js" ],
+		"docs" : ["jam.dmxusbpro.maxref.xml", "jam.dmxusbpro~.maxref.xml", "topics/01_jam_topic.maxvig.xml" ]
 	}
 }

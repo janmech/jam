@@ -1,16 +1,12 @@
 # jam - Max Package
-The jam package is a collections of externals for [Cycling'74 Max](https://cycling74.com) for working to interface with a ENTTEC DMX USB Pro DMX controller and to work with shoe laser projectors that have an ILDA interface.
+The jam package is a collections of externals for [Cycling'74 Max](https://cycling74.com) for working to interface with a ENTTEC DMX USB Pro DMX controller.
+
+The objects to work with show laser projectors that have an ILDA interface are in the separate [jaml package](https://github.com/janmech/jaml).
 
 List of externals:
 
 * `jam.dmxusbpro`- Connect to the ENTTEC DMX USB Pro interface. Conrol DMX data with lists.
 * `jam.dmxusbpro~` - Connect to the ENTTEC DMX USB Pro interface. Conrol DMX data with signals.
-* `jam.heliosinfo` - Fill a pop-up menu with Helios DAC device names
-* `jam.helios` - Connect to a Helios ILDA DAC
-* `jam.ilda.compose` - Create and mofify ILDA files for laser animation.
-* `jam.ilda.dict` - Create a dictionary from an ILDA file with file information
-* `jam.ilda.file` - Load an ILDA file (laser animation file) from disk.
-* `jam.jit.gl.ilda.sketch` - Render frames from an ILDA file to an Open GL context.
 
 
 
@@ -27,7 +23,7 @@ Download the [latests release](https://github.com/janmech/jam/releases/) unzip a
 ## System Requirements:
 Max: 8.0 or higher
 
-MacOS: 10.15 or higher 
+MacOS: 12.0 or higher 
 
 Windows: unsupported 
 
@@ -69,31 +65,4 @@ Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
 
 * 	CoreFoundation.framework
 * 	IOKit.framework
-
-### Target: *jam.heliosinfo*
-Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
-
-* 	CoreFoundation.framework
-* 	IOKit.framework
-*  Security.framework
-
-### Target: *jam.helios.manager*
-Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
-
-* 	CoreFoundation.framework
-* 	IOKit.framework
-*  Security.framework
-
-### Target: *jam.helios*
-Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
-
-* 	CoreFoundation.framework
-* 	IOKit.framework
-*  Security.framework
-
-### Target: *jam.ilda.compose*
-Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
-
-* 	CoreFoundation.framework
-* 	CoreText.framework
 
