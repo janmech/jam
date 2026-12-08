@@ -2,6 +2,7 @@
 /// this is a frankenstein-ish patching a traditional c-style max object into the project, because it seems that it is not possible to create nobox object with min-devkit
 
 #include "jam.dmxusbpro.manager.hpp"
+#include "../jam.dmxusbpro.connector/jam.dmxusbpro.connector_impl.hpp"
 
 using namespace c74::max;
 
@@ -32,7 +33,7 @@ void *jam_dmxdm_new(t_symbol *s, long argc, t_atom *argv)
     static t_jam_dmxdm *x = NULL;
     if(x == NULL) {
         x = (t_jam_dmxdm *)object_alloc(s_jam_dmxdm_class);
-        x->_connector = &Connector::get();
+        x->_connector = &ConnectorImpl::get();
     }
     return x;
 }

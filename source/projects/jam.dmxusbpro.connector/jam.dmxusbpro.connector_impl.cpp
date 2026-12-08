@@ -1,12 +1,12 @@
-#include "jam.dmxusbpro.connector.hpp"
+#include "jam.dmxusbpro.connector_impl.hpp"
 
 
-std::vector<std::string> & Connector::getDevicePaths() {
+std::vector<std::string> & ConnectorImpl::getDevicePaths() {
     return this->m_device_paths;
 }
 
 
-std::vector<std::string> Connector::getDeviceNames(bool verbose, bool reload) {
+std::vector<std::string> ConnectorImpl::getDeviceNames(bool verbose, bool reload) {
 
     std::vector<std::string> device_names;
 
@@ -34,7 +34,7 @@ std::vector<std::string> Connector::getDeviceNames(bool verbose, bool reload) {
     return device_names;
 }
 
-void Connector::loadDevices() {
+void ConnectorImpl::loadDevices() {
     std::vector<std::string> serial_devices;
     kern_return_t            kernResult;
     io_iterator_t            serialPortIterator;
@@ -56,7 +56,7 @@ void Connector::loadDevices() {
     this->m_device_paths = serial_devices;
 }
 
-kern_return_t Connector::_findModems(io_iterator_t *matchingServices) {
+kern_return_t ConnectorImpl::_findModems(io_iterator_t *matchingServices) {
 
     kern_return_t          kernResult = KERN_FAILURE;
     CFMutableDictionaryRef classesToMatch;
@@ -85,7 +85,7 @@ kern_return_t Connector::_findModems(io_iterator_t *matchingServices) {
     return kernResult;
 }
 
-kern_return_t Connector::_getModemPaths(io_iterator_t serialPortIterator,std::vector<std::string>& path_map) {
+kern_return_t ConnectorImpl::_getModemPaths(io_iterator_t serialPortIterator,std::vector<std::string>& path_map) {
     io_object_t   modemService;
     kern_return_t kernResult = KERN_FAILURE;
     char          bsdPath[1024];
@@ -131,7 +131,7 @@ kern_return_t Connector::_getModemPaths(io_iterator_t serialPortIterator,std::ve
     return kernResult;
 }
 
-int  Connector::openSerialPort(const std::string port_name, const speed_t baud_rate) {
+int  ConnectorImpl::openSerialPort(const std::string port_name, const speed_t baud_rate) {
 
     // check if device is already opened.
     if(this->isConnected(port_name)) {
@@ -215,7 +215,7 @@ int  Connector::openSerialPort(const std::string port_name, const speed_t baud_r
     return -1;
 }
 
-int  Connector::closeSerialPort(std::string port_name) {
+int  ConnectorImpl::closeSerialPort(std::string port_name) {
     int close_success = 0;
     int fd            = this->getFd(port_name);
 
@@ -232,7 +232,7 @@ int  Connector::closeSerialPort(std::string port_name) {
     return close_success;
 }
 
-int  Connector::getFd(std::string port_name) {
+int  ConnectorImpl::getFd(std::string port_name) {
     int fd = -1;
 
     if(this->isConnected(port_name)) {
@@ -242,7 +242,7 @@ int  Connector::getFd(std::string port_name) {
     return fd;
 }
 
-bool Connector::isConnected(std::string port_name) {
+bool ConnectorImpl::isConnected(std::string port_name) {
     this->connections_lock.lock();
 
     bool is_connected = this->_connections.find(port_name) != this->_connections.end();
@@ -251,7 +251,7 @@ bool Connector::isConnected(std::string port_name) {
     return is_connected;
 }
 
-bool Connector::deviceExists(std::string port_name) {
+bool ConnectorImpl::deviceExists(std::string port_name) {
     std::vector<std::string> current_devices = this->getDeviceNames(true, true);
 
     return std::find(
@@ -261,7 +261,7 @@ bool Connector::deviceExists(std::string port_name) {
         ) != current_devices.end();
 }
 
-int  Connector::connectionState(std::string port_name) {
+int  ConnectorImpl::connectionState(std::string port_name) {
     int     fd    = this->getFd(port_name);
     termios options_stored;
     termios options_device;
@@ -288,13 +288,13 @@ int  Connector::connectionState(std::string port_name) {
     return ConnectionState::OK;
 }
 
-void Connector::_getSerialOptions(std::string port_name, termios &serial_option) {
+void ConnectorImpl::_getSerialOptions(std::string port_name, termios &serial_option) {
     if(this->isConnected(port_name)) {
         serial_option = this->_connections[port_name].options;
     }
 }
 
-void Connector::_addConnection(const std::string port_name, const termios options, const int file_descriptor) {
+void ConnectorImpl::_addConnection(const std::string port_name, const termios options, const int file_descriptor) {
     connection_t connection {
         options,
         file_descriptor
@@ -305,7 +305,7 @@ void Connector::_addConnection(const std::string port_name, const termios option
     this->connections_lock.unlock();
 }
 
-void Connector::_removeConenction(const std::string port_name) {
+void ConnectorImpl::_removeConenction(const std::string port_name) {
     this->connections_lock.lock();
 
     if(this->_connections.find(port_name) != this->_connections.end()) {

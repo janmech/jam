@@ -6,10 +6,12 @@
 #include <algorithm>
 #include <chrono>
 #include <cstddef>
+#include <cstring>
 #include <map>
 #include <mutex>
 #include <queue>
 #include <thread>
+#include <unistd.h>
 #include <vector>
 #include "c74_min.h"
 #include "../jam.dmxusbpro.connector/jam.dmxusbpro.connector.hpp"

@@ -22,8 +22,9 @@ include_directories(
 set( SOURCE_FILES
 	${PROJECT_NAME}.cpp
     ${PROJECT_NAME}.hpp
-    ../jam.dmxusbpro.connector/jam.dmxusbpro.connector.cpp
     ../jam.dmxusbpro.connector/jam.dmxusbpro.connector.hpp
+    ../jam.dmxusbpro.connector/jam.dmxusbpro.connector_impl.cpp
+    ../jam.dmxusbpro.connector/jam.dmxusbpro.connector_impl.hpp
 )
 
 

@@ -1,27 +1,7 @@
 #pragma once
 
-#include <algorithm>
-#include <cstdint>
-#include <CoreFoundation/CFString.h>
-#include <CoreFoundation/CoreFoundation.h>
-#include <errno.h> // Error integer and strerror() function
-#include <fcntl.h>
-#include <iostream>
-#include <IOKit/IOBSD.h>
-#include <IOKit/IOKitLib.h>
-#include <IOKit/serial/ioss.h>
-#include <IOKit/serial/IOSerialKeys.h>
-#include <mutex>
-#include <regex>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <string>
-#include <sys/ioctl.h>
-#include <termios.h>
-#include <thread>
-#include <unistd.h>
-#include <unordered_map>
+#include <termios.h> // speed_t
 #include <vector>
 
 
@@ -45,14 +25,18 @@
 #define RESPONSE_TIMEOUT                     250
 
 // TODO: this should be in namespace jam::dmx
+
+/// Abstract interface to the serial connection registry.
+///
+/// The only implementation (ConnectorImpl) lives in the jam.dmxusbpro.manager extension.
+/// The externals obtain a Connector* from the manager via typedmess(..., "get_connector")
+/// and only ever call through this interface. Because all methods are virtual, every call
+/// is dispatched through the vtable of the manager's instance into the manager's own code,
+/// so the externals don't need to link the implementation (or IOKit/CoreFoundation).
+///
+/// ABI note: the externals and the manager must agree on the order of the virtual methods.
+/// Only append new methods at the end, and rebuild all three binaries after changing this file.
 class Connector {
-
-    typedef struct {
-        termios options;
-        int fid;
-    } connection_t;
-
-    typedef std::unordered_map<std::string, connection_t> connection_map_t;
 
     public:
 
@@ -63,33 +47,19 @@ class Connector {
         };
 
         Connector(const Connector&) = delete;
+        Connector& operator=(const Connector&) = delete;
 
-        static Connector & get() {
-            static Connector instance;
+        virtual bool deviceExists(std::string port_name) = 0;
+        virtual std::vector<std::string> getDeviceNames(bool verbose, bool reload = false) = 0;
+        virtual int openSerialPort(std::string port_name, speed_t baud_rate) = 0;
+        virtual int closeSerialPort(std::string port_name) = 0;
+        virtual int getFd(std::string port_name) = 0;
+        virtual bool isConnected(std::string port_name) = 0;
+        virtual int connectionState(std::string port_name) = 0;
 
-            return instance;
-        }
+    protected:
+        Connector() = default;
 
-        std::mutex       connections_lock;
-
-        void loadDevices();
-        bool deviceExists(std::string port_name);
-        std::vector<std::string>&getDevicePaths();
-        std::vector<std::string> getDeviceNames(bool verbose, bool reload = false);
-        int openSerialPort(std::string port_name, speed_t baud_rate);
-        int closeSerialPort(std::string port_name);
-        int getFd(std::string port_name);
-        bool isConnected(std::string port_name);
-        int connectionState(std::string port_name);
-
-    private:
-        Connector() {};
-
-        std::vector<std::string> m_device_paths;
-        connection_map_t _connections;
-        kern_return_t _findModems(io_iterator_t *matchingServices);
-        kern_return_t _getModemPaths(io_iterator_t serialPortIterator, std::vector<std::string>& path_map);
-        void _addConnection(std::string port_name, termios options, int file_descriptor);
-        void _removeConenction(std::string port_name);
-        void _getSerialOptions(std::string port_name, termios &serial_options);
+        // The instance is owned by the manager and must never be deleted through this interface.
+        virtual ~Connector() = default;
 };
