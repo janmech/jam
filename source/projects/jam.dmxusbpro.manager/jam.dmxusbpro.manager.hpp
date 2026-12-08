@@ -13,7 +13,6 @@
 
 typedef struct _jam_dmxdm
 {
-    std::mutex _file_access_lock;
     c74::max::t_object s_obj;     // t_object header
     Connector * _connector = nullptr;
     
