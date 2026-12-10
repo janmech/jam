@@ -7,19 +7,6 @@
 
 namespace jam::dmx {
 
-namespace {
-    // The send thread checks for new frames at least this often.
-    // Frames are not signalled, because submitFrame() must not block the audio thread.
-    constexpr auto SEND_POLL_INTERVAL = std::chrono::milliseconds(5);
-
-    // Largest response we accept: received DMX packet = status byte + start code + 512 channels
-    constexpr std::size_t MAX_RESPONSE_DATA_SIZE = 600;
-
-    // Guard against unbounded growth if requests are sent faster than they can be written
-    constexpr std::size_t MAX_CONTROL_QUEUE_SIZE = 32;
-}
-
-
 DmxUsbProCommon::DmxUsbProCommon()
     : DmxUsbCommon(DeviceType::DMX_USB_PRO) {
     this->_response_data.reserve(MAX_RESPONSE_DATA_SIZE);

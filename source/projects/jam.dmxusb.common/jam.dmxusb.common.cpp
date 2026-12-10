@@ -6,12 +6,6 @@
 
 namespace jam::dmx {
 
-namespace {
-    constexpr int FRAME_INDEX_MASK = 0x3;
-    constexpr int FRAME_NEW        = 0x4;
-}
-
-
 DmxUsbCommon::DmxUsbCommon(DeviceType device_type)
     : _device_type(device_type) {
     for (auto &frame : this->_frames) {
@@ -65,12 +59,12 @@ std::string DmxUsbCommon::getOpenDeviceName() const {
 }
 
 void DmxUsbCommon::submitFrame(const unsigned char (&universe)[UNIVERSE_SIZE]) {
-    std::lock_guard<std::mutex> lock(this->_frame_writer_lock);
+    std::lock_guard<std::mutex> lock(this->_frames_writer_lock);
 
-    std::memcpy(this->_frames[this->_frame_back].data(), universe, UNIVERSE_SIZE);
-    // Publish the written buffer and take over the previous middle buffer for the next write
-    int previous = this->_frame_middle.exchange(this->_frame_back | FRAME_NEW, std::memory_order_acq_rel);
-    this->_frame_back = previous & FRAME_INDEX_MASK;
+    std::memcpy(this->_frames[this->_frames_writing_slot].data(), universe, UNIVERSE_SIZE);
+    // Publish the written buffer and take over the previous ready buffer for the next write
+    int previous = this->_frames_ready_slot.exchange(this->_frames_writing_slot | FRAME_NEW_FLAG, std::memory_order_acq_rel);
+    this->_frames_writing_slot = previous & FRAME_INDEX_MASK;
 }
 
 std::string DmxUsbCommon::errnoMessage(const std::string &prefix) {
@@ -148,21 +142,21 @@ bool DmxUsbCommon::_closeIfLostLocked() {
 }
 
 bool DmxUsbCommon::_takeNewFrame() {
-    if ((this->_frame_middle.load(std::memory_order_acquire) & FRAME_NEW) == 0) {
+    if ((this->_frames_ready_slot.load(std::memory_order_acquire) & FRAME_NEW_FLAG) == 0) {
         return false;
     }
 
-    int previous = this->_frame_middle.exchange(this->_frame_front, std::memory_order_acq_rel);
-    this->_frame_front = previous & FRAME_INDEX_MASK;
+    int previous = this->_frames_ready_slot.exchange(this->_frames_sending_slot, std::memory_order_acq_rel);
+    this->_frames_sending_slot = previous & FRAME_INDEX_MASK;
     return true;
 }
 
 const unsigned char *DmxUsbCommon::_currentFrame() const {
-    return this->_frames[this->_frame_front].data();
+    return this->_frames[this->_frames_sending_slot].data();
 }
 
 void DmxUsbCommon::_discardPendingFrame() {
-    this->_frame_middle.fetch_and(FRAME_INDEX_MASK, std::memory_order_acq_rel);
+    this->_frames_ready_slot.fetch_and(FRAME_INDEX_MASK, std::memory_order_acq_rel);
 }
 
 bool DmxUsbCommon::_writeAll(const unsigned char *data, std::size_t size) {

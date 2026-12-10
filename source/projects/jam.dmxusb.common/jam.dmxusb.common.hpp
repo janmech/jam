@@ -153,13 +153,19 @@ class DmxUsbCommon {
         std::string _port_name;
 
         // Outgoing DMX frame: lock-free triple buffer.
-        // The writer owns _frames[_frame_back], the send thread owns _frames[_frame_front],
-        // _frame_middle holds the index of the third buffer plus a flag for "new frame available".
+        // The three buffers keep their place in _frames; their roles move between them. Each slot holds the
+        // index of the buffer that currently has that role. Slots are swapped atomically instead of copying frames:
+        // - writing slot: buffer filled by submitFrame(), only used by the writer
+        // - ready slot:   latest complete frame, handed over between writer and send thread.
+        //                 Also carries the "new frame" flag: index (FRAME_INDEX_MASK) + FRAME_NEW_FLAG
+        // - sending slot: buffer the send thread transmits, only used by the send thread
+        static constexpr int FRAME_INDEX_MASK = 0x3;   // _frames_ready_slot bits 0-1: buffer index
+        static constexpr int FRAME_NEW_FLAG   = 0x4;   // _frames_ready_slot bit 2: "new frame" flag
         std::array<std::array<unsigned char, UNIVERSE_SIZE>, 3> _frames;
-        std::mutex _frame_writer_lock; // only contended if several threads submit frames
-        int _frame_back = 0;
-        std::atomic<int> _frame_middle { 1 };
-        int _frame_front = 2;
+        std::mutex _frames_writer_lock; // only contended if several threads submit frames
+        int _frames_writing_slot = 0;
+        std::atomic<int> _frames_ready_slot { 1 };
+        int _frames_sending_slot = 2;
 };
 
 } // namespace jam::dmx
