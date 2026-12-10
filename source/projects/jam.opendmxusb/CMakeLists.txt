@@ -3,8 +3,6 @@
 
 cmake_minimum_required(VERSION 3.0)
 
-set(C74_BUILD_MAX_EXTENSION 1)
-
 set(C74_MIN_API_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../min-api)
 include(${C74_MIN_API_DIR}/script/min-pretarget.cmake)
 
@@ -22,30 +20,24 @@ include_directories(SYSTEM
 
 set( SOURCE_FILES
 	${PROJECT_NAME}.cpp
-    ${PROJECT_NAME}.hpp
-    jam.dmxusbpro.serial_connector.cpp
-    jam.dmxusbpro.serial_connector.hpp
-    ../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_interface.hpp
+    # Serial connector interface only: the implementation lives in jam.dmxdevice.manager
+    ../jam.dmxdevice.connector/jam.dmxdevice.serial_connector_interface.hpp
+    ../jam.dmxdevice.connector/jam.dmxdevice.serial_connector_access.hpp
+    ../jam.dmxusb.common/jam.dmxusb.common.cpp
+    ../jam.dmxusb.common/jam.dmxusb.common.hpp
+    ../jam.opendmxusb.common/jam.opendmxusb.common.cpp
+    ../jam.opendmxusb.common/jam.opendmxusb.common.hpp
+    ../jam.helper/attribute_args_helper.cpp
+    ../jam.helper/attribute_args_helper.hpp
 )
 
 
-add_library( 
-	${PROJECT_NAME} 
+add_library(
+	${PROJECT_NAME}
 	MODULE
 	${SOURCE_FILES}
 )
 
-
-# --- Link macOS Frameworks ---
-
-# Link by name, so the frameworks are always taken from the current SDK.
-# (find_library() caches absolute SDK paths, which break when Xcode is updated.)
-target_link_libraries(${PROJECT_NAME} PRIVATE
-    "-framework CoreFoundation"
-    "-framework IOKit"
-)
-
-include(${C74_MIN_API_DIR}/script/min-posttarget.cmake)
 
 
 include(${C74_MIN_API_DIR}/script/min-posttarget.cmake)

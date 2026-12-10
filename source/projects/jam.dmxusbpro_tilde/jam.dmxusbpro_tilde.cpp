@@ -15,10 +15,8 @@
 #include <vector>
 #include "c74_min.h"
 #include "../jam.dmxusbpro.common/jam.dmxusbpro.common.hpp"
-#include "../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_access.hpp"
+#include "../jam.dmxdevice.connector/jam.dmxdevice.serial_connector_access.hpp"
 #include "../jam.helper/attribute_args_helper.hpp"
-
-#define OBJECT_MESSAGE_PREFIX              "jam.dmxusbpro~ • "
 
 
 using namespace c74::min;
@@ -27,6 +25,9 @@ namespace s_chrono = std::chrono;
 class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>, public jam::dmx::DmxUsbProCommon
 {
     private:
+
+        // Prefix for messages to the Max console
+        static constexpr const char *OBJECT_MESSAGE_PREFIX = "jam.dmxusbpro~ • ";
 
         std::vector< std::unique_ptr<inlet<> > > _inlets;
         std::vector<int> _inlet_dmx_channel;
@@ -46,20 +47,20 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
 
         void _enqueueMsgToMax(const atoms &msg_to_max) {
             {
-                std::lock_guard<std::mutex> lock(_enqueue_msg_lock);
+                std::lock_guard<std::mutex> lock(this->_enqueue_msg_lock);
                 this->_to_max_queue.try_enqueue(msg_to_max);
             }
-            deliverer_to_max.delay(0);
+            this->deliverer_to_max.delay(0);
         }
 
         bool _dequeueMsgToMax(atoms &msg_data) {
-            std::lock_guard<std::mutex> lock(_enqueue_msg_lock);
+            std::lock_guard<std::mutex> lock(this->_enqueue_msg_lock);
             return this->_to_max_queue.try_dequeue(msg_data);
         }
 
         void _closeAndNotify() {
-            if (this->closeDevice(keepsending)) {
-                _enqueueMsgToMax({ TO_OUTLET_2, 0 });
+            if (this->closeDevice(this->keepsending)) {
+                this->_enqueueMsgToMax({ TO_OUTLET_2, 0 });
             }
         }
 
@@ -67,36 +68,36 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
         // Received DMX data (onDmxReceived) is ignored by this object.
 
         void onWidgetParameters(const std::string &firmware, int break_time, int mab_time, int refresh_rate) override {
-            _enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "firmware", firmware });
-            _enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "breaktime", break_time });
-            _enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "mabtime", mab_time });
-            _enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "refresh", refresh_rate });
+            this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "firmware", firmware });
+            this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "breaktime", break_time });
+            this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "mabtime", mab_time });
+            this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "refresh", refresh_rate });
         }
 
         void onSerialNumber(const std::string &serial_number) override {
-            _enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "serialnumber", serial_number });
+            this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "serialnumber", serial_number });
         }
 
         void onConnectionLost(const std::string &reason) override {
-            _enqueueMsgToMax({ TO_CONNECTION_LOST, reason });
+            this->_enqueueMsgToMax({ TO_CONNECTION_LOST, reason });
         }
 
         void onLog(LogLevel level, const std::string &message) override {
             switch (level) {
                 case LogLevel::INFO:
-                    if (_verbose) {
-                        _enqueueMsgToMax({ TO_MAX_CONSOLE, message });
+                    if (this->_verbose) {
+                        this->_enqueueMsgToMax({ TO_MAX_CONSOLE, message });
                     }
                     break;
 
                 case LogLevel::WARNING:
-                    if (_verbose) {
-                        _enqueueMsgToMax({ TO_MAX_CONSOLE_WARN, message });
+                    if (this->_verbose) {
+                        this->_enqueueMsgToMax({ TO_MAX_CONSOLE_WARN, message });
                     }
                     break;
 
                 case LogLevel::ERROR:
-                    _enqueueMsgToMax({ TO_MAX_CONSOLE_ERROR, message });
+                    this->_enqueueMsgToMax({ TO_MAX_CONSOLE_ERROR, message });
                     break;
             }
         }
@@ -119,24 +120,24 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
                     error(OBJECT_MESSAGE_PREFIX + std::string(args[i]) + " bad argument: expected integer between 1 and 512");
                 }
 
-                int  dmx_channel = args[i];
+                int  dmx_channel_index = args[i];
 
-                if(std::find(_inlet_dmx_channel.begin(), _inlet_dmx_channel.end(), dmx_channel) != _inlet_dmx_channel.end()) {
+                if(std::find(this->_inlet_dmx_channel.begin(), this->_inlet_dmx_channel.end(), dmx_channel_index) != this->_inlet_dmx_channel.end()) {
                     error(std::string(OBJECT_MESSAGE_PREFIX) + "multile inlets assinged to the same DMX channel.");
                 }
 
                 auto dmx_inlet = std::make_unique<inlet<> >(this, "(signal) DMX channel " + std::string(args[i]));
 
-                _inlets.push_back(std::move(dmx_inlet));
-                _inlet_dmx_channel.push_back(dmx_channel);
-                _prev_dmx_values.push_back(-1); // -1: nothing sent yet
+                this->_inlets.push_back(std::move(dmx_inlet));
+                this->_inlet_dmx_channel.push_back(dmx_channel_index);
+                this->_prev_dmx_values.push_back(-1); // -1: nothing sent yet
             }
         }
 
         ~dmxusbpro_tilde() {
             // Must happen here and not in ~DmxUsbProCommon(): the I/O threads call into this object.
             if(!dummy()) {
-                this->closeDevice(keepsending);
+                this->closeDevice(this->keepsending);
             }
         }
 
@@ -158,7 +159,7 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
             this, MIN_FUNCTION {
                 atoms queue_data;
 
-                while (_dequeueMsgToMax(queue_data)) {
+                while (this->_dequeueMsgToMax(queue_data)) {
                     if (queue_data.empty()) {
                         continue;
                     }
@@ -168,19 +169,19 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
 
                     switch (destination) {
                         case TO_OUTLET_1:
-                            output_1.send(message);
+                            this->output_1.send(message);
                             break;
 
                         case TO_OUTLET_2:
-                            output_2.send(message);
+                            this->output_2.send(message);
                             break;
 
                         case TO_OUTLET_3:
-                            output_3.send(message);
+                            this->output_3.send(message);
                             break;
 
                         case TO_OUTLET_DUMPOUT:
-                            output_dumpout.send(message);
+                            this->output_dumpout.send(message);
                             break;
 
                         case TO_CONNECTION_LOST:
@@ -188,8 +189,8 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
                                 cerr << message[i] << endl;
                             }
                             // The I/O threads have stopped. Release the port.
-                            if (this->closeDeviceIfLost(keepsending)) {
-                                output_2.send(0);
+                            if (this->closeDeviceIfLost(this->keepsending)) {
+                                this->output_2.send(0);
                             }
                             break;
 
@@ -274,7 +275,7 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
             setter { MIN_FUNCTION {
                 atoms cleaned_args;
                 jam::checkAndFillAttrArgs<bool>(args, &cleaned_args, 1, false);
-                _verbose = (bool)cleaned_args[0];
+                this->_verbose = (bool)cleaned_args[0];
                 return cleaned_args;
             }},
         };
@@ -293,16 +294,16 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
 
                 std::string device_name = args[0];
 
-                if(verbose) {
+                if(this->verbose) {
                     cout << "opening " + device_name << endl;
                 }
 
-                switch (this->openDevice(device_name, baudrate, keepsending)) {
+                switch (this->openDevice(device_name, this->baudrate, this->keepsending)) {
                     case OpenResult::OK:
                         break;
 
                     case OpenResult::NO_CONNECTOR:
-                        cerr << "jam.dmxusbpro.manager not found. Make sure the jam package is installed correctly." << endl;
+                        cerr << "jam.dmxdevice.manager not found. Make sure the jam package is installed correctly." << endl;
                         break;
 
                     case OpenResult::NOT_AVAILABLE:
@@ -319,7 +320,7 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
                 }
 
                 // A previously opened device may have been closed, even if opening failed
-                _enqueueMsgToMax({ TO_OUTLET_2, this->isDeviceOpen() ? 1 : 0 });
+                this->_enqueueMsgToMax({ TO_OUTLET_2, this->isDeviceOpen() ? 1 : 0 });
                 return {};
             }
         };
@@ -333,18 +334,18 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
 
                 atoms out_atoms;
 
-                output_3.send("clear");
+                this->output_3.send("clear");
                 out_atoms.push_back("append");
                 out_atoms.push_back("(Select Interface)");
-                output_3.send(out_atoms);
+                this->output_3.send(out_atoms);
 
-                std::vector<std::string> device_names = this->getDeviceNames(verbose);
+                std::vector<std::string> device_names = this->getDeviceNames(this->verbose);
 
                 for (auto& device_name : device_names) {
                     atoms device_list;
                     device_list.push_back("append");
                     device_list.push_back(device_name);
-                    output_3.send(device_list);
+                    this->output_3.send(device_list);
                 }
 
                 return {};
@@ -360,7 +361,7 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
                 }
 
                 if(!this->requestWidgetParameters()) {
-                    if(verbose) {
+                    if(this->verbose) {
                         cerr << "Can't get DMX parameters, not connected." << endl;
                     }
                 }
@@ -376,7 +377,7 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
                 }
 
                 if(!this->requestSerialNumber()) {
-                    if(verbose) {
+                    if(this->verbose) {
                         cerr << "Can't get serial number, not connected." << endl;
                     }
                 }
@@ -401,22 +402,22 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
         void operator ()(audio_bundle input, audio_bundle output) override {
             auto now = s_chrono::steady_clock::now();
 
-            if(now - _last_push < s_chrono::milliseconds((int)push)) {
+            if(now - this->_last_push < s_chrono::milliseconds((int)this->push)) {
                 return;
             }
-            _last_push = now;
+            this->_last_push = now;
 
             // std::min/std::max (instead of std::clamp) also map NaN to 0
             double master  = std::min(1., std::max(0., input.samples(0)[0]));
             bool   changed = false;
 
-            for (std::size_t inlet_index = 0; inlet_index < _inlets.size(); inlet_index++) {
+            for (std::size_t inlet_index = 0; inlet_index < this->_inlets.size(); inlet_index++) {
                 double channel_sample = std::min(1., std::max(0., input.samples(inlet_index + 1)[0])); // first inlet is the master control
                 int    dmx_value      = (int)std::round(channel_sample * master * 255.);
 
-                if (dmx_value != _prev_dmx_values[inlet_index]) {
-                    _prev_dmx_values[inlet_index]                         = dmx_value;
-                    _dmx_universe[_inlet_dmx_channel[inlet_index] - 1] = (unsigned char)dmx_value;
+                if (dmx_value != this->_prev_dmx_values[inlet_index]) {
+                    this->_prev_dmx_values[inlet_index]                         = dmx_value;
+                    this->_dmx_universe[this->_inlet_dmx_channel[inlet_index] - 1] = (unsigned char)dmx_value;
                     changed                                               = true;
                 }
             }

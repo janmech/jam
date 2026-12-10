@@ -60,7 +60,7 @@ Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
 * 	CoreFoundation.framework
 * 	IOKit.framework
 
-### Target: *jam.dmxusbpro.manager*
+### Target: *jam.dmxdevice.manager*
 Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
 
 * 	CoreFoundation.framework

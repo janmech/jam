@@ -23,7 +23,7 @@
 	},
 	"filelist" : 	{
 		"externals" : [ "jam.dmxusbpro.mxo", "jam.dmxusbpro~.mxo"],
-		"extensions": ["jam.dmxusbpro.manager.mxo"],
+		"extensions": ["jam.dmxdevice.manager.mxo"],
 		"help" : [ "jam.dmxusbpro.maxhelp", "jam.dmxusbpro~.maxhelp" ],
 		"javascript" : [ "jam.helpdetails.js", "jam.helpstarter.js" ],
 		"docs" : ["jam.dmxusbpro.maxref.xml", "jam.dmxusbpro~.maxref.xml", "topics/01_jam_topic.maxvig.xml" ]

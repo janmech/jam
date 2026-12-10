@@ -20,9 +20,11 @@ include_directories(SYSTEM
 
 set( SOURCE_FILES
 	${PROJECT_NAME}.cpp
-    # Serial connector interface only: the implementation lives in jam.dmxusbpro.manager
-    ../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_interface.hpp
-    ../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_access.hpp
+    # Serial connector interface only: the implementation lives in jam.dmxdevice.manager
+    ../jam.dmxdevice.connector/jam.dmxdevice.serial_connector_interface.hpp
+    ../jam.dmxdevice.connector/jam.dmxdevice.serial_connector_access.hpp
+    ../jam.dmxusb.common/jam.dmxusb.common.cpp
+    ../jam.dmxusb.common/jam.dmxusb.common.hpp
     ../jam.dmxusbpro.common/jam.dmxusbpro.common.cpp
     ../jam.dmxusbpro.common/jam.dmxusbpro.common.hpp
     ../jam.helper/attribute_args_helper.cpp

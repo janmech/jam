@@ -10,57 +10,35 @@
 #include <string>
 #include <thread>
 #include <vector>
-#include "../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_interface.hpp"
+#include "../jam.dmxusb.common/jam.dmxusb.common.hpp"
 
 
 namespace jam::dmx {
 
-/// Device logic shared by jam.dmxusbpro and jam.dmxusbpro~.
+/// Device logic shared by jam.dmxusbpro and jam.dmxusbpro~ (DMX USB Pro only).
 ///
-/// Owns the serial connection to an ENTTEC DMX USB Pro, the send and receive threads,
-/// the response parser and the outgoing DMX frame. It does not use the Max API: events
-/// from the device are reported through the virtual hooks below, which are called from
-/// the I/O threads. Implementations must forward them to Max in a thread-safe way
-/// (e.g. via a fifo drained by a timer on the main thread).
+/// Adds to DmxUsbCommon (port handling shared with the Open DMX USB): the ENTTEC API
+/// protocol, the send and receive threads, the response parser and the outgoing DMX frame.
+/// It does not use the Max API: events from the device are reported through the virtual hooks
+/// below, which are called from the I/O threads. Implementations must forward them to Max in a
+/// thread-safe way (e.g. via a fifo drained by a timer on the main thread).
 ///
 /// IMPORTANT: Derived classes must call closeDevice() in their own destructor. The I/O
 /// threads call the virtual hooks, which must not run while the derived part of the
 /// object is being destroyed.
-class DmxUsbProCommon {
-
-    public:
-
-        static constexpr std::size_t UNIVERSE_SIZE = 512;
-
-        enum class OpenResult {
-            OK,
-            NO_CONNECTOR,   // jam.dmxusbpro.manager is not loaded
-            NOT_AVAILABLE,  // port doesn't exist
-            IN_USE,         // port is opened by another instance
-            FAILED          // port couldn't be opened or configured
-        };
-
-        enum class LogLevel {
-            INFO,
-            WARNING,
-            ERROR
-        };
-
-        DmxUsbProCommon(const DmxUsbProCommon&) = delete;
-        DmxUsbProCommon& operator=(const DmxUsbProCommon&) = delete;
+class DmxUsbProCommon : public DmxUsbCommon {
 
     protected:
 
-        DmxUsbProCommon();
-        virtual ~DmxUsbProCommon();
+        // Message destination only used by jam.dmxusbpro and jam.dmxusbpro~ (see DmxUsbCommon for the shared ones)
+        static constexpr int TO_OUTLET_3 = 0x02;
 
-        /// Set the connector shared by all instances. Call once from the constructor of the derived class.
-        void setConnector(SerialConnectorInterface *connector);
-        bool hasConnector() const;
+        DmxUsbProCommon();
+        ~DmxUsbProCommon() override;
 
         // Device management. Call from Max threads (main or scheduler), never from the audio thread.
-
-        std::vector<std::string> getDeviceNames(bool verbose);
+        // These hide DmxUsbCommon::openDevice() / closeDevice() / closeDeviceIfLost(), which have no
+        // baud rate / keep_sending.
 
         /// Open a port. Closes a previously opened port first, using keep_sending for it.
         OpenResult openDevice(const std::string &port_name, int baud_rate, bool keep_sending);
@@ -69,13 +47,8 @@ class DmxUsbProCommon {
         /// Returns true if a port was open.
         bool closeDevice(bool keep_sending);
 
-        /// Close the port only if its connection was lost. Use this to react to onConnectionLost(),
-        /// so a stale notification can't close a connection that was opened again in the meantime.
-        /// Returns true if a port was closed.
+        /// Close the port only if its connection was lost (see DmxUsbCommon::closeDeviceIfLost()).
         bool closeDeviceIfLost(bool keep_sending);
-
-        bool isDeviceOpen() const;
-        std::string getOpenDeviceName() const;
 
         // Requests to the device. Return false if no device is open.
 
@@ -83,12 +56,8 @@ class DmxUsbProCommon {
         bool requestSerialNumber();
         bool requestReceiveMode();
 
-        /// Set the DMX values to send. Only the latest frame is sent; frames submitted faster than
-        /// the device can take them are skipped. Real-time safe: may be called from the audio thread.
-        /// Frames submitted while no device is open are sent once a device is opened.
-        void submitFrame(const unsigned char (&universe)[UNIVERSE_SIZE]);
-
         // Hooks, called from the I/O threads. The default implementations do nothing.
+        // (onConnectionLost() and onLog() are inherited from DmxUsbCommon.)
 
         virtual void onWidgetParameters(const std::string &firmware, int break_time, int mab_time, int refresh_rate) {}
         virtual void onSerialNumber(const std::string &serial_number) {}
@@ -96,13 +65,32 @@ class DmxUsbProCommon {
         /// DMX data received in receive mode. data starts with the DMX start code, followed by the channel values.
         virtual void onDmxReceived(unsigned char status, const unsigned char *data, std::size_t size) {}
 
-        /// The connection failed (device unplugged, I/O error, ...). The I/O threads have stopped.
-        /// The derived class should call closeDeviceIfLost() from a Max thread (not from within this hook).
-        virtual void onConnectionLost(const std::string &reason) {}
+        // DmxUsbCommon: device specific parts of opening and closing
 
-        virtual void onLog(LogLevel level, const std::string &message) {}
+        SerialPortSettings portSettings() const override;
+        void startDevice() override;
+        void stopDevice() override;
+        void wakeIoThreads() override;
 
     private:
+
+        // ENTTEC DMX USB Pro API: message format
+        // start (0x7E) | label | data length LSB | data length MSB | data | end (0xE7)
+        static constexpr unsigned char MSG_START_CONDITION                  = 0x7E;
+        static constexpr unsigned char MSG_END_CONDITION                    = 0xE7;
+        static constexpr unsigned char MSG_LABEL_GET_WIDGET_PARAMETRES      = 0x03;
+        static constexpr unsigned char MSG_LABEL_SET_WIDGET_PARAMETRES      = 0x04;
+        static constexpr unsigned char MSG_LABEL_RECEIVED_DMX_PACKET        = 0x05;
+        static constexpr unsigned char MSG_LABEL_SEND_DMX_PACKET            = 0x06;
+        static constexpr unsigned char MSG_LABEL_RECEIVE_DMX                = 0x08;
+        static constexpr unsigned char MSG_LABEL_RECEIVED_DMX_PACKET_CHANGE = 0x09;
+        static constexpr unsigned char MSG_LABEL_GET_WIDGET_SERIAL_NUMBER   = 0x0A;
+
+        // Size of the receive thread's read buffer
+        static constexpr std::size_t SERIAL_IN_BUFF_SIZE = 700;
+
+        // A response that isn't received completely within this time (ms) is discarded
+        static constexpr int RESPONSE_TIMEOUT = 250;
 
         enum class ParseState {
             WAIT_START,
@@ -113,32 +101,19 @@ class DmxUsbProCommon {
             END
         };
 
-        SerialConnectorInterface *_connector = nullptr;
+        // Parameters of the current open / close, guarded by _open_close_lock
+        speed_t _baud_rate = 57600;
+        bool _keep_sending = true;
 
-        // Lifecycle: serializes openDevice() and closeDevice()
-        std::mutex _lifecycle_lock;
-        std::atomic<bool> _is_open { false };
-        std::atomic<bool> _running { false };
-        std::atomic<bool> _connection_lost { false };
         std::thread _send_thread;
         std::thread _receive_thread;
-        int _fd = -1;
-        mutable std::mutex _port_name_lock;
-        std::string _port_name;
 
         // Control messages to the device (requests, receive mode)
         std::mutex _control_queue_lock;
         std::condition_variable _control_queue_cv;
         std::deque<std::vector<unsigned char> > _control_queue;
 
-        // Outgoing DMX frame: lock-free triple buffer.
-        // The writer owns _frames[_frame_back], the send thread owns _frames[_frame_front],
-        // _frame_middle holds the index of the third buffer plus a flag for "new frame available".
-        std::array<std::array<unsigned char, UNIVERSE_SIZE>, 3> _frames;
-        std::mutex _frame_writer_lock; // only contended if several threads submit frames
-        int _frame_back = 0;
-        std::atomic<int> _frame_middle { 1 };
-        int _frame_front = 2;
+        // API packet around the outgoing frame: header (4) + start code + channels + end
         std::array<unsigned char, UNIVERSE_SIZE + 6> _send_dmx_packet;
 
         // Response parser, only used by the receive thread
@@ -148,12 +123,8 @@ class DmxUsbProCommon {
         std::vector<unsigned char> _response_data;
         std::chrono::steady_clock::time_point _response_start;
 
-        bool _closeLocked(bool keep_sending);
         bool _pushControlMessage(std::vector<unsigned char> message);
-        void _discardPendingFrame();
         bool _sendPendingFrame();
-        bool _writeAll(const unsigned char *data, std::size_t size);
-        void _reportConnectionLost(const std::string &reason);
         void _sendLoop();
         void _receiveLoop(std::string port_name);
         void _resetParser();

@@ -12,11 +12,8 @@
 #include <vector>
 #include "c74_min.h"
 #include "../jam.dmxusbpro.common/jam.dmxusbpro.common.hpp"
-#include "../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_access.hpp"
+#include "../jam.dmxdevice.connector/jam.dmxdevice.serial_connector_access.hpp"
 #include "../jam.helper/attribute_args_helper.hpp"
-
-
-#define OBJECT_MESSAGE_xPREFIX                "jam.dmxusbpro • "
 
 
 using namespace c74::min;
@@ -25,6 +22,9 @@ class dmxusbpro : public object<dmxusbpro>, public jam::dmx::DmxUsbProCommon
 {
 
 protected:
+
+    // Prefix for messages to the Max console
+    static constexpr const char *OBJECT_MESSAGE_PREFIX = "jam.dmxusbpro • ";
 
     // Mirrors of attribute values that are read from the I/O threads
     std::atomic<bool> _verbose{false};
@@ -44,43 +44,43 @@ protected:
 
     void _enqueueMsgToMax(const atoms &msg_to_max) {
         {
-            std::lock_guard<std::mutex> lock(_enqueue_msg_lock);
+            std::lock_guard<std::mutex> lock(this->_enqueue_msg_lock);
             this->_to_max_queue.try_enqueue(msg_to_max);
         }
-        deliverer_to_max.delay(0);
+        this->deliverer_to_max.delay(0);
     }
 
     bool _dequeueMsgToMax(atoms &msg_data) {
-        std::lock_guard<std::mutex> lock(_enqueue_msg_lock);
+        std::lock_guard<std::mutex> lock(this->_enqueue_msg_lock);
         return this->_to_max_queue.try_dequeue(msg_data);
     }
 
     void _closeAndNotify() {
-        if (this->closeDevice(keepsending)) {
-            _enqueueMsgToMax({ TO_OUTLET_2, 0 });
+        if (this->closeDevice(this->keepsending)) {
+            this->_enqueueMsgToMax({ TO_OUTLET_2, 0 });
         }
     }
 
     // DmxUsbProCommon hooks, called from the I/O threads
 
     void onWidgetParameters(const std::string &firmware, int break_time, int mab_time, int refresh_rate) override {
-        _enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "firmware", firmware });
-        _enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "breaktime", break_time });
-        _enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "mabtime", mab_time });
-        _enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "refresh", refresh_rate });
+        this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "firmware", firmware });
+        this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "breaktime", break_time });
+        this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "mabtime", mab_time });
+        this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "refresh", refresh_rate });
     }
 
     void onSerialNumber(const std::string &serial_number) override {
-        _enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "serialnumber", serial_number });
+        this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "serialnumber", serial_number });
     }
 
     void onDmxReceived(unsigned char status, const unsigned char *data, std::size_t size) override {
         if (status != 0) {
-            _enqueueMsgToMax({ TO_MAX_CONSOLE_WARN, "corrupt DMX package received." });
+            this->_enqueueMsgToMax({ TO_MAX_CONSOLE_WARN, "corrupt DMX package received." });
             return;
         }
 
-        bool        out_format_list = _out_format_list;
+        bool        out_format_list = this->_out_format_list;
         // data starts with the start code: 'list' only outputs the channels, 'raw' outputs everything
         std::size_t first           = out_format_list ? 1 : 0;
 
@@ -90,10 +90,10 @@ protected:
 
         std::vector<unsigned char> current_dmx_package(data + first, data + size);
 
-        if (current_dmx_package == _last_dmx_package && !_out_mode_always) {
+        if (current_dmx_package == this->_last_dmx_package && !this->_out_mode_always) {
             return;
         }
-        _last_dmx_package = current_dmx_package;
+        this->_last_dmx_package = current_dmx_package;
 
         atoms response_message;
         response_message.reserve(current_dmx_package.size() * 2 + 1);
@@ -105,29 +105,29 @@ protected:
             }
             response_message.push_back((int)current_dmx_package[i]);
         }
-        _enqueueMsgToMax(response_message);
+        this->_enqueueMsgToMax(response_message);
     }
 
     void onConnectionLost(const std::string &reason) override {
-        _enqueueMsgToMax({ TO_CONNECTION_LOST, reason });
+        this->_enqueueMsgToMax({ TO_CONNECTION_LOST, reason });
     }
 
     void onLog(LogLevel level, const std::string &message) override {
         switch (level) {
             case LogLevel::INFO:
-                if (_verbose) {
-                    _enqueueMsgToMax({ TO_MAX_CONSOLE, message });
+                if (this->_verbose) {
+                    this->_enqueueMsgToMax({ TO_MAX_CONSOLE, message });
                 }
                 break;
 
             case LogLevel::WARNING:
-                if (_verbose) {
-                    _enqueueMsgToMax({ TO_MAX_CONSOLE_WARN, message });
+                if (this->_verbose) {
+                    this->_enqueueMsgToMax({ TO_MAX_CONSOLE_WARN, message });
                 }
                 break;
 
             case LogLevel::ERROR:
-                _enqueueMsgToMax({ TO_MAX_CONSOLE_ERROR, message });
+                this->_enqueueMsgToMax({ TO_MAX_CONSOLE_ERROR, message });
                 break;
         }
     }
@@ -146,7 +146,7 @@ public:
     ~dmxusbpro() {
         // Must happen here and not in ~DmxUsbProCommon(): the I/O threads call into this object.
         if(!dummy()) {
-            this->closeDevice(keepsending);
+            this->closeDevice(this->keepsending);
         }
     }
 
@@ -166,7 +166,7 @@ public:
         this, MIN_FUNCTION {
             atoms queue_data;
 
-            while (_dequeueMsgToMax(queue_data)) {
+            while (this->_dequeueMsgToMax(queue_data)) {
                 if (queue_data.empty()) {
                     continue;
                 }
@@ -176,19 +176,19 @@ public:
 
                 switch (destination) {
                     case TO_OUTLET_1:
-                        output_1.send(message);
+                        this->output_1.send(message);
                         break;
 
                     case TO_OUTLET_2:
-                        output_2.send(message);
+                        this->output_2.send(message);
                         break;
 
                     case TO_OUTLET_3:
-                        output_3.send(message);
+                        this->output_3.send(message);
                         break;
 
                     case TO_OUTLET_DUMPOUT:
-                        output_dumpout.send(message);
+                        this->output_dumpout.send(message);
                         break;
 
                     case TO_CONNECTION_LOST:
@@ -196,8 +196,8 @@ public:
                             cerr << message[i] << endl;
                         }
                         // The I/O threads have stopped. Release the port.
-                        if (this->closeDeviceIfLost(keepsending)) {
-                            output_2.send(0);
+                        if (this->closeDeviceIfLost(this->keepsending)) {
+                            this->output_2.send(0);
                         }
                         break;
 
@@ -233,7 +233,7 @@ public:
         setter { MIN_FUNCTION {
             atoms cleaned_args;
             jam::checkAndFillAttrArgs<bool>(args, &cleaned_args, 1, false);
-            _verbose = (bool)cleaned_args[0];
+            this->_verbose = (bool)cleaned_args[0];
             return cleaned_args;
         }},
     };
@@ -284,7 +284,7 @@ public:
                     cleaned_args[0] = "list";
                     value = "list";
                 }
-                _out_format_list = (value == "list");
+                this->_out_format_list = (value == "list");
                 return cleaned_args;
             }
         }
@@ -304,7 +304,7 @@ public:
                     cleaned_args[0] = "onchange";
                     value = "onchange";
                 }
-                _out_mode_always = (value == "always");
+                this->_out_mode_always = (value == "always");
                 return cleaned_args;
             }
         }
@@ -316,7 +316,7 @@ public:
         "Set device to receive DMX messages.<br /><b>Note</b>: Sending a list of DMX values or sending the message deviceserial will set the device into send mode again.",
         MIN_FUNCTION {
             if(!this->requestReceiveMode()) {
-                if(verbose) {
+                if(this->verbose) {
                     cerr << "Can't set receive mode, not connected." << endl;
                 }
             }
@@ -338,16 +338,16 @@ public:
 
             std::string device_name = args[0];
 
-            if(verbose) {
+            if(this->verbose) {
                 cout << "opening " + device_name << endl;
             }
 
-            switch (this->openDevice(device_name, baudrate, keepsending)) {
+            switch (this->openDevice(device_name, this->baudrate, this->keepsending)) {
                 case OpenResult::OK:
                     break;
 
                 case OpenResult::NO_CONNECTOR:
-                    cerr << "jam.dmxusbpro.manager not found. Make sure the jam package is installed correctly." << endl;
+                    cerr << "jam.dmxdevice.manager not found. Make sure the jam package is installed correctly." << endl;
                     break;
 
                 case OpenResult::NOT_AVAILABLE:
@@ -364,7 +364,7 @@ public:
             }
 
             // A previously opened device may have been closed, even if opening failed
-            _enqueueMsgToMax({ TO_OUTLET_2, this->isDeviceOpen() ? 1 : 0 });
+            this->_enqueueMsgToMax({ TO_OUTLET_2, this->isDeviceOpen() ? 1 : 0 });
             return {};
         }
     };
@@ -378,18 +378,18 @@ public:
 
             atoms out_atoms;
 
-            output_3.send("clear");
+            this->output_3.send("clear");
             out_atoms.push_back("append");
             out_atoms.push_back("(Select Interface)");
-            output_3.send(out_atoms);
+            this->output_3.send(out_atoms);
 
-            std::vector<std::string> device_names = this->getDeviceNames(verbose);
+            std::vector<std::string> device_names = this->getDeviceNames(this->verbose);
 
             for (auto& device_name : device_names) {
                 atoms device_list;
                 device_list.push_back("append");
                 device_list.push_back(device_name);
-                output_3.send(device_list);
+                this->output_3.send(device_list);
             }
 
             return {};
@@ -417,7 +417,7 @@ public:
                 }
             }
 
-            std::lock_guard<std::mutex> lock(_universe_lock);
+            std::lock_guard<std::mutex> lock(this->_universe_lock);
 
             for(std::size_t i = 0; i < args.size(); i = i + 2) {
                 int dmx_channel = args[i];
@@ -446,7 +446,7 @@ public:
             }
 
             if(!this->requestWidgetParameters()) {
-                if(verbose) {
+                if(this->verbose) {
                     cerr << "Can't get DMX parameters, not connected." << endl;
                 }
             }
@@ -462,7 +462,7 @@ public:
             }
 
             if(!this->requestSerialNumber()) {
-                if(verbose) {
+                if(this->verbose) {
                     cerr << "Can't get serial number, not connected." << endl;
                 }
             }
@@ -488,7 +488,7 @@ public:
         this, "blackout", "Set all DMX channels temporarily to 0.",
         MIN_FUNCTION {
             if(!this->isDeviceOpen()) {
-                if(verbose) {
+                if(this->verbose) {
                     cerr << "Cannot set blackout, not connected" << endl;
                 }
 
@@ -505,7 +505,7 @@ public:
                 return {};
             }
 
-            std::lock_guard<std::mutex> lock(_universe_lock);
+            std::lock_guard<std::mutex> lock(this->_universe_lock);
 
             this->_blackout = !(((int)args[0]) == 0);
 

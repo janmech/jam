@@ -24,12 +24,12 @@
 #include <unistd.h>
 #include <unordered_map>
 #include <vector>
-#include "../jam.dmxusbpro.connector/jam.dmxusbpro.serial_connector_interface.hpp"
+#include "../jam.dmxdevice.connector/jam.dmxdevice.serial_connector_interface.hpp"
 
 
 namespace jam::dmx {
 
-/// Concrete SerialConnectorInterface. Only compiled into the jam.dmxusbpro.manager extension.
+/// Concrete SerialConnectorInterface. Only compiled into the jam.dmxdevice.manager extension.
 class SerialConnector final : public SerialConnectorInterface {
 
     typedef struct {
@@ -51,8 +51,8 @@ class SerialConnector final : public SerialConnectorInterface {
         std::vector<std::string> getDevicePaths();
 
         bool deviceExists(std::string port_name) override;
-        std::vector<std::string> getDeviceNames(bool verbose, bool reload = false) override;
-        int openSerialPort(std::string port_name, speed_t baud_rate) override;
+        std::vector<std::string> getDeviceNames(DeviceType device_type, bool verbose, bool reload = false) override;
+        int openSerialPort(std::string port_name, const SerialPortSettings &settings) override;
         int closeSerialPort(std::string port_name) override;
         int getFd(std::string port_name) override;
         bool isConnected(std::string port_name) override;

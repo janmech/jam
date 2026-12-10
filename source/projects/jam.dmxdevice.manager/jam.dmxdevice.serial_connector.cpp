@@ -1,18 +1,18 @@
-#include "jam.dmxusbpro.serial_connector.hpp"
+#include "jam.dmxdevice.serial_connector.hpp"
 
 
 namespace jam::dmx {
 
 std::vector<std::string> SerialConnector::getDevicePaths() {
-    std::lock_guard<std::mutex> lock(_devices_lock);
+    std::lock_guard<std::mutex> lock(this->_devices_lock);
     return this->_device_paths;
 }
 
 
-std::vector<std::string> SerialConnector::getDeviceNames(bool verbose, bool reload) {
+std::vector<std::string> SerialConnector::getDeviceNames(DeviceType device_type, bool verbose, bool reload) {
     const std::string        callout_prefix = "/dev/cu.";
     std::vector<std::string> device_names;
-    std::lock_guard<std::mutex> lock(_devices_lock);
+    std::lock_guard<std::mutex> lock(this->_devices_lock);
 
     if(this->_device_paths.size() == 0 || reload) {
         this->_loadDevicesLocked();
@@ -24,10 +24,22 @@ std::vector<std::string> SerialConnector::getDeviceNames(bool verbose, bool relo
         }
 
         std::string      device_name = device_path.substr(callout_prefix.size());
-        const std::regex enttec_rexex("^usbserial-EN[0-9]+");
 
-        if (!std::regex_match(device_name, enttec_rexex) && !verbose) {
-            device_name = "(" + device_name + ")";
+        if (device_type == DeviceType::DMX_USB_PRO) {
+            const std::regex enttec_rexex("^usbserial-EN[0-9]+");
+
+            if (!std::regex_match(device_name, enttec_rexex) && !verbose) {
+                device_name = "(" + device_name + ")";
+            }
+        }
+
+        if (device_type == DeviceType::OPEN_DMX_USB) {
+            // USB serial devices, except the ones following the DMX USB Pro naming convention (usbserial-EN...)
+            const std::regex open_dmx_regex("^usbserial-(?!EN).+");
+
+            if (!std::regex_match(device_name, open_dmx_regex) && !verbose) {
+                device_name = "(" + device_name + ")";
+            }
         }
 
         device_names.push_back(device_name);
@@ -37,7 +49,7 @@ std::vector<std::string> SerialConnector::getDeviceNames(bool verbose, bool relo
 }
 
 void SerialConnector::loadDevices() {
-    std::lock_guard<std::mutex> lock(_devices_lock);
+    std::lock_guard<std::mutex> lock(this->_devices_lock);
     this->_loadDevicesLocked();
 }
 
@@ -132,7 +144,9 @@ kern_return_t SerialConnector::_getModemPaths(io_iterator_t serialPortIterator,s
     return kernResult;
 }
 
-int  SerialConnector::openSerialPort(const std::string port_name, const speed_t baud_rate) {
+int  SerialConnector::openSerialPort(const std::string port_name, const SerialPortSettings &settings) {
+
+    const speed_t baud_rate = settings.baud_rate;
 
     // check if device is already opened.
     if(this->isConnected(port_name)) {
@@ -157,7 +171,11 @@ int  SerialConnector::openSerialPort(const std::string port_name, const speed_t 
     }
 
     options.c_cflag &= ~PARENB;           // Clear parity bit, disabling parity (most common)
-    options.c_cflag &= ~CSTOPB;           // Clear stop field, only one stop bit used in communication (most common)
+    if (settings.two_stop_bits) {
+        options.c_cflag |= CSTOPB;        // Two stop bits (DMX512 line format)
+    } else {
+        options.c_cflag &= ~CSTOPB;       // Clear stop field, only one stop bit used in communication (most common)
+    }
     options.c_cflag &= ~CSIZE;            // Clear all bits that set the data size
     options.c_cflag |= CS8;               // 8 bits per byte (most common)
     options.c_cflag &= ~CRTSCTS;          // Disable RTS/CTS hardware flow control (most common)
@@ -206,6 +224,16 @@ int  SerialConnector::openSerialPort(const std::string port_name, const speed_t 
         goto fail;
     }
 
+    if (settings.clear_rts) {
+        // Many Open DMX adapters only enable their RS-485 line driver while RTS is low
+        int rts_bit = TIOCM_RTS;
+
+        if (ioctl(fd, TIOCMBIC, &rts_bit) == -1) {
+            printf("[WARN] ioctl(..., TIOCMBIC, TIOCM_RTS) failed\n");
+            goto fail;
+        }
+    }
+
     // If successfull opened store termios options and file descriptor in maps.
     // Fails if another instance has opened the same port in the meantime.
     if (!this->_addConnection(port_name, options, fd)) {
@@ -242,20 +270,21 @@ int  SerialConnector::closeSerialPort(std::string port_name) {
 }
 
 int  SerialConnector::getFd(std::string port_name) {
-    std::lock_guard<std::mutex> lock(_connections_lock);
+    std::lock_guard<std::mutex> lock(this->_connections_lock);
     auto connection = this->_connections.find(port_name);
 
     return connection != this->_connections.end() ? connection->second.fid : -1;
 }
 
 bool SerialConnector::isConnected(std::string port_name) {
-    std::lock_guard<std::mutex> lock(_connections_lock);
+    std::lock_guard<std::mutex> lock(this->_connections_lock);
 
     return this->_connections.find(port_name) != this->_connections.end();
 }
 
 bool SerialConnector::deviceExists(std::string port_name) {
-    std::vector<std::string> current_devices = this->getDeviceNames(true, true);
+    // verbose: plain device names, so the device type doesn't matter here
+    std::vector<std::string> current_devices = this->getDeviceNames(DeviceType::DMX_USB_PRO, true, true);
 
     return std::find(
         current_devices.begin(),
@@ -294,7 +323,7 @@ int  SerialConnector::connectionState(std::string port_name) {
 }
 
 bool SerialConnector::_getSerialOptions(std::string port_name, termios &serial_option) {
-    std::lock_guard<std::mutex> lock(_connections_lock);
+    std::lock_guard<std::mutex> lock(this->_connections_lock);
     auto connection = this->_connections.find(port_name);
 
     if (connection == this->_connections.end()) {
@@ -310,12 +339,12 @@ bool SerialConnector::_addConnection(const std::string port_name, const termios 
         file_descriptor
     };
 
-    std::lock_guard<std::mutex> lock(_connections_lock);
+    std::lock_guard<std::mutex> lock(this->_connections_lock);
     return this->_connections.emplace(port_name, connection).second;
 }
 
 void SerialConnector::_removeConnection(const std::string port_name) {
-    std::lock_guard<std::mutex> lock(_connections_lock);
+    std::lock_guard<std::mutex> lock(this->_connections_lock);
     this->_connections.erase(port_name);
 }
 
