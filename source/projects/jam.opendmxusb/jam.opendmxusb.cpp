@@ -111,7 +111,7 @@ public:
 
     MIN_TAGS            { "DMX control" };
     MIN_AUTHOR          { "Jan Mech" };
-    MIN_RELATED         { "jam.dmxusbpro, jam.dmxusbpro~, serial" };
+    MIN_RELATED         { "jam.dmxusbpro, jam.dmxusbpro~, jam.opendmxusb~, serial" };
 
     inlet<> input_1           { this, "(anything) Control Messages", "anything" };
     outlet<> output_1         { this, "(int) State of Connection", "int" };
@@ -181,11 +181,21 @@ public:
         "verbose",
         false,
         title { "Verbose" },
-        description { "If set to 1, more information about the connection state will be printed to the Max console. Default: 0" },
+        description { "If set to 0 (default), only serial devices that can be an ENTTEC Open DMX USB will be enabled in a umenu connected to the second outlet. <br />If set to 1, all serial devices will be enabled, the actual frame rate will be sent out of the rightmost outlet (fps <i>value</i>) and more information about the connection state will be printed to the Max console." },
         setter { MIN_FUNCTION {
             atoms cleaned_args;
             jam::checkAndFillAttrArgs<bool>(args, &cleaned_args, 1, false);
-            this->_verbose = (bool)cleaned_args[0];
+            bool was_verbose = this->_verbose.exchange((bool)cleaned_args[0]);
+
+            // Switched on while sending: report the current frame rate, which otherwise is only sent when it changes
+            if (!was_verbose && this->_verbose && this->isDeviceOpen()) {
+                int frame_rate = this->getFrameRate();
+
+                if (frame_rate >= 0) {
+                    this->_enqueueMsgToMax({ TO_OUTLET_DUMPOUT, "fps", frame_rate });
+                }
+            }
+
             return cleaned_args;
         }},
     };
@@ -193,7 +203,7 @@ public:
     attribute<int> refresh {
         this, "refresh", DEFAULT_REFRESH,
         title { "Refresh Rate (fps)" },
-        description { "Number of DMX frames sent per second (2-44). The Open DMX USB has no memory: the DMX output only continues as long as frames are sent. Default: 40" },
+        description { "Number of DMX frames sent per second (2-44). Default: 40<br />This is a target value, real world values may be lower. When using @verbose 1 the actual frame rate is sent out of the rightmost outlet." },
         range { MIN_REFRESH, MAX_REFRESH },
         setter { MIN_FUNCTION {
             atoms cleaned_args;
@@ -290,10 +300,6 @@ public:
     message<threadsafe::yes> list {
         this, "list", "An even number of integers, indicating pairs of <i>DMX Channel</i> and <i>DMX Value</i>.<br/>Sets the specified channels to the specified values.",
         MIN_FUNCTION {
-            if(!this->isDeviceOpen()) {
-                return{};
-            }
-
                 // Checking argument count
             if(args.empty() || args.size() % 2 != 0) {
                 cerr << "Invalid argument count for message list. Expecting pairs of integers (0-255): DMX Channel | DMX Value." << endl;
@@ -303,7 +309,7 @@ public:
                 //Are all arguments integers?
             for(std::size_t i = 0; i < args.size(); i++) {
                 if(args[i].type() != message_type::int_argument) {
-                    cerr << "Invalid arument type. Expeting list on integers." << endl;
+                    cerr << "Invalid argument type. Expecting a list of integers." << endl;
                     return {};
                 }
             }
@@ -344,21 +350,14 @@ public:
     message<threadsafe::yes> blackout {
         this, "blackout", "Set all DMX channels temporarily to 0.",
         MIN_FUNCTION {
-            if(!this->isDeviceOpen()) {
-                if(this->verbose) {
-                    cerr << "Cannot set blackout, not connected" << endl;
-                }
-
-                return {};
-            }
-
+    
             if (args.size() > 1) {
                 cwarn << "extra argument for message 'blackout'" << endl;
                 return {};
             }
 
             if(args.empty() || args[0].type() != message_type::int_argument) {
-                cerr << "Invalid argument type for message 'blackout. Expected a boolean" << endl;
+                cerr << "Invalid argument type for message 'blackout'. Expected a boolean" << endl;
                 return {};
             }
 

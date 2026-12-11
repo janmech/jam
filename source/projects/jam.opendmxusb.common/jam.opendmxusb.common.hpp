@@ -12,9 +12,9 @@
 
 namespace jam::dmx {
 
-/// Device logic of the ENTTEC Open DMX USB objects (jam.opendmxusb).
+/// Device logic of the ENTTEC Open DMX USB objects (jam.opendmxusb, jam.opendmxusb~).
 ///
-/// The Open DMX USB has no processor and no memory: the serial port is the DMX line itself.
+/// The ENTTEC Open DMX USB has no processor and no memory: the serial port is the DMX line itself.
 /// This class generates the DMX signal: a send thread transmits the current frame (break,
 /// mark-after-break, start code, 512 channels) continuously at the refresh rate, also when
 /// nothing changed. The DMX output stops when the device is closed.
@@ -46,6 +46,10 @@ class OpenDmxUsbCommon : public DmxUsbCommon {
         /// The actual rate can be lower: it is limited by the USB connection (see onFrameRate()).
         void setRefreshRate(int frames_per_second);
 
+        /// The frame rate measured by the send thread (see onFrameRate()), -1 if none yet.
+        /// Can be called from any thread.
+        int getFrameRate() const;
+
         // Hooks, called from the send thread. The default implementations do nothing.
 
         /// The measured frame rate (frames per second, rounded to an integer), averaged over the last second.
@@ -54,9 +58,9 @@ class OpenDmxUsbCommon : public DmxUsbCommon {
 
         // DmxUsbCommon: device specific parts of opening and closing
 
-        SerialPortSettings portSettings() const override;
-        void startDevice() override;
-        void stopDevice() override;
+        SerialPortSettings portSettings() const override JAM_REQUIRES(_open_close_lock);
+        void startDevice() override JAM_REQUIRES(_open_close_lock);
+        void stopDevice() override JAM_REQUIRES(_open_close_lock);
         void wakeIoThreads() override;
 
     private:
@@ -78,16 +82,21 @@ class OpenDmxUsbCommon : public DmxUsbCommon {
 
         std::atomic<int> _refresh_rate { DEFAULT_REFRESH };
 
-        // Parameter of the current close, guarded by _open_close_lock
+        // Latest frame rate measured by the send thread, -1 if none yet
+        std::atomic<int> _frame_rate { -1 };
+
+        // Parameter of the current close. Only set with _open_close_lock held, before _running is cleared,
+        // so the send thread sees the current value when it stops.
         bool _blackout_on_close = false;
 
         std::thread _send_thread;
+        std::shared_ptr<IoThreadControl> _send_thread_control;
 
         // Lets the send thread wait for the next frame, and be woken up to stop
         std::mutex _wait_lock;
         std::condition_variable _wait_cv;
 
-        // Start code + channels, only used by the send thread (and by stopDevice() after it has stopped)
+        // Start code + channels, only used by the send thread
         std::array<unsigned char, UNIVERSE_SIZE + 1> _dmx_packet;
 
         void _sendLoop(std::string port_name);

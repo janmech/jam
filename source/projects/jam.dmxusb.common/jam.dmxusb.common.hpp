@@ -2,16 +2,22 @@
 
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <cstddef>
+#include <functional>
+#include <memory>
 #include <mutex>
 #include <string>
+#include <sys/types.h>
+#include <thread>
 #include <vector>
 #include "../jam.dmxdevice.connector/jam.dmxdevice.serial_connector_interface.hpp"
+#include "../jam.helper/thread_safety.hpp"
 
 
 namespace jam::dmx {
 
-/// Device logic shared by all ENTTEC DMX USB objects (jam.dmxusbpro, jam.dmxusbpro~, jam.opendmxusb).
+/// Device logic shared by all ENTTEC DMX USB objects (jam.dmxusbpro, jam.dmxusbpro~, jam.opendmxusb, jam.opendmxusb~).
 ///
 /// Owns the serial port of a DMX interface: opening and closing it through the shared
 /// SerialConnectorInterface, the port state, the outgoing DMX frame and the detection of a
@@ -89,16 +95,17 @@ class DmxUsbCommon {
         void submitFrame(const unsigned char (&universe)[UNIVERSE_SIZE]);
 
         // Device specific parts of opening and closing, implemented by the derived classes.
-        // startDevice() and stopDevice() are called with _open_close_lock held.
+        // They are called with _open_close_lock held (JAM_REQUIRES: checked by the compiler).
 
         /// How the serial port is configured when it is opened.
-        virtual SerialPortSettings portSettings() const = 0;
+        virtual SerialPortSettings portSettings() const JAM_REQUIRES(_open_close_lock) = 0;
 
-        /// Called after the port has been opened (e.g. to start I/O threads).
-        virtual void startDevice() {}
+        /// Called after the port has been opened (e.g. to start I/O threads with _startIoThread()).
+        virtual void startDevice() JAM_REQUIRES(_open_close_lock) {}
 
-        /// Called before the port is closed (e.g. to stop I/O threads and send the last data).
-        virtual void stopDevice() {}
+        /// Called before the port is closed: stop the I/O threads with _stopIoThread().
+        /// Only the I/O threads talk to the device: they send the last data themselves before they exit.
+        virtual void stopDevice() JAM_REQUIRES(_open_close_lock) {}
 
         /// Called when the I/O threads must stop (connection lost). Wakes threads that are waiting.
         virtual void wakeIoThreads() {}
@@ -113,20 +120,45 @@ class DmxUsbCommon {
 
         // For derived classes
 
-        /// Open and close the port. Must be called with _open_close_lock held.
-        OpenResult _openLocked(const std::string &port_name);
-        bool _closeLocked();
-        bool _closeIfLostLocked();
+        /// Open and close the port, with _open_close_lock held.
+        OpenResult _openLocked(const std::string &port_name) JAM_REQUIRES(_open_close_lock);
+        bool _closeLocked() JAM_REQUIRES(_open_close_lock);
+        bool _closeIfLostLocked() JAM_REQUIRES(_open_close_lock);
 
         /// Outgoing frame, for the send thread: _takeNewFrame() takes the latest submitted frame
         /// (returns false if there is none), _currentFrame() is the frame taken last.
-        /// Only call from the send thread, or from stopDevice() after the send thread has stopped.
+        /// Only call from the send thread. _discardPendingFrame() can also be called from stopDevice().
         bool _takeNewFrame();
         const unsigned char *_currentFrame() const;
         void _discardPendingFrame();
 
-        /// Write to the port and wait until the data has been transmitted.
+        // I/O threads. A device can stop accepting data at the USB level; the driver call then never
+        // returns. So the object never waits for an I/O thread without a time limit: a thread stuck in
+        // the driver is abandoned and releases the port itself when the driver call returns
+        // (e.g. after the device is unplugged). See IoThreadControl.
+
+        /// State shared by the object and one I/O thread (defined in the .cpp).
+        struct IoThreadControl;
+
+        /// Start an I/O thread that runs loop(). Creates control.
+        std::thread _startIoThread(std::shared_ptr<IoThreadControl> &control, std::function<void()> loop);
+
+        /// Wait until an I/O thread has finished (_running must already be false), at most
+        /// IO_THREAD_STOP_TIMEOUT. A thread that is still stuck in the driver then is abandoned.
+        /// Returns false if the thread was abandoned. Only call from stopDevice().
+        bool _stopIoThread(std::thread &thread, std::shared_ptr<IoThreadControl> &control) JAM_REQUIRES(_open_close_lock);
+
+        /// Write to the port and wait until the data has been transmitted. Call from an I/O thread.
         bool _writeAll(const unsigned char *data, std::size_t size);
+
+        /// Read from the port (returns after at most VTIME). Call from an I/O thread.
+        ssize_t _readSome(unsigned char *data, std::size_t size);
+
+        /// Set or clear the break condition on the line. Call from an I/O thread.
+        bool _setBreak(bool on);
+
+        /// Connection health of the port (SerialConnectorInterface::ConnectionState). Call from an I/O thread.
+        int _connectionState(const std::string &port_name);
 
         /// Report a lost connection from an I/O thread (only the first report counts).
         void _reportConnectionLost(const std::string &reason);
@@ -136,7 +168,7 @@ class DmxUsbCommon {
         SerialConnectorInterface *_connector = nullptr;
 
         // Serializes opening and closing the device
-        std::mutex _open_close_lock;
+        Mutex _open_close_lock;
 
         // File descriptor of the open port, -1 if closed. Set before startDevice(), reset after stopDevice().
         int _fd = -1;
@@ -146,6 +178,34 @@ class DmxUsbCommon {
         std::atomic<bool> _connection_lost { false };
 
     private:
+
+        // Maximum time stopDevice() waits for an I/O thread before abandoning it
+        static constexpr auto IO_THREAD_STOP_TIMEOUT = std::chrono::seconds(1);
+
+        // Initial size of the buffer an I/O thread passes to the driver
+        static constexpr std::size_t IO_BUFFER_SIZE = 1024;
+
+        // Thrown in an I/O thread when it returns from the driver after it was abandoned:
+        // unwinds the thread without touching the object, which may be gone.
+        struct IoThreadAbandoned {};
+
+        // Closes the port when the last abandoned I/O thread finishes (defined in the .cpp)
+        class PortCloser;
+
+        // Control of the current thread, nullptr if it isn't an I/O thread
+        static thread_local IoThreadControl *_current_io_thread_control;
+
+        // Mark the current I/O thread as waiting in the driver, and back.
+        // _leaveDriver() throws IoThreadAbandoned if the thread was abandoned meanwhile.
+        static void _enterDriver(IoThreadControl *control);
+        static void _leaveDriver(IoThreadControl *control);
+
+        // Write everything and wait until it has been transmitted. Static: may still run after the object is gone.
+        static bool _writeAndDrain(int fd, const unsigned char *data, std::size_t size);
+
+        // Port closer and abandon flag of the current close
+        std::shared_ptr<PortCloser> _port_closer JAM_GUARDED_BY(_open_close_lock);
+        bool _io_thread_abandoned JAM_GUARDED_BY(_open_close_lock) = false;
 
         const DeviceType _device_type;
         std::atomic<bool> _is_open { false };

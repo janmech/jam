@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 0,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -45,7 +45,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -126,7 +126,7 @@
                                         }
                                     },
                                     "text": "<b>Note:</b> Receive mode will be disabled when sending a list with DMX values or the <i>deviceserial</i> message.",
-                                    "textcolor": [ 0.57636836783545, 0.576368229540612, 0.576368265679262, 1.0 ]
+                                    "textcolor": [ 0.5763683678354504, 0.5763682295406116, 0.5763682656792625, 1.0 ]
                                 }
                             },
                             {
@@ -477,7 +477,7 @@
                             {
                                 "box": {
                                     "id": "obj-8",
-                                    "items": [ "(Select Interface)", ",", "(debug-console)", ",", "(Bluetooth-Incoming-Port)", ",", "usbserial-EN173013" ],
+                                    "items": [ "(Select Interface)", ",", "(debug-console)", ",", "(Bluetooth-Incoming-Port)", ",", "(usbserial-B0011NVT)", ",", "usbserial-EN173013" ],
                                     "maxclass": "umenu",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -683,7 +683,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },

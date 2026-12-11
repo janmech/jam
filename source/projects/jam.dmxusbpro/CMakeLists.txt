@@ -1,7 +1,7 @@
 # Copyright 2018 The Min-DevKit Authors. All rights reserved.
 # Use of this source code is governed by the MIT License found in the License.md file.
 
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.19)
 
 set(C74_MIN_API_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../min-api)
 include(${C74_MIN_API_DIR}/script/min-pretarget.cmake)
@@ -29,6 +29,7 @@ set( SOURCE_FILES
     ../jam.dmxusbpro.common/jam.dmxusbpro.common.hpp
     ../jam.helper/attribute_args_helper.cpp
     ../jam.helper/attribute_args_helper.hpp
+    ../jam.helper/thread_safety.hpp
 )
 
 
@@ -38,6 +39,10 @@ add_library(
 	${SOURCE_FILES}
 )
 
+
+
+# Clang Thread Safety Analysis: lock annotations (jam.helper/thread_safety.hpp) are checked, violations are errors
+target_compile_options(${PROJECT_NAME} PRIVATE -Wthread-safety -Werror=thread-safety)
 
 
 include(${C74_MIN_API_DIR}/script/min-posttarget.cmake)

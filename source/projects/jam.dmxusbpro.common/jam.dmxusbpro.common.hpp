@@ -17,7 +17,7 @@ namespace jam::dmx {
 
 /// Device logic shared by jam.dmxusbpro and jam.dmxusbpro~ (DMX USB Pro only).
 ///
-/// Adds to DmxUsbCommon (port handling shared with the Open DMX USB): the ENTTEC API
+/// Adds to DmxUsbCommon (port handling shared with the ENTTEC Open DMX USB): the ENTTEC API
 /// protocol, the send and receive threads, the response parser and the outgoing DMX frame.
 /// It does not use the Max API: events from the device are reported through the virtual hooks
 /// below, which are called from the I/O threads. Implementations must forward them to Max in a
@@ -67,9 +67,9 @@ class DmxUsbProCommon : public DmxUsbCommon {
 
         // DmxUsbCommon: device specific parts of opening and closing
 
-        SerialPortSettings portSettings() const override;
-        void startDevice() override;
-        void stopDevice() override;
+        SerialPortSettings portSettings() const override JAM_REQUIRES(_open_close_lock);
+        void startDevice() override JAM_REQUIRES(_open_close_lock);
+        void stopDevice() override JAM_REQUIRES(_open_close_lock);
         void wakeIoThreads() override;
 
     private:
@@ -111,12 +111,15 @@ class DmxUsbProCommon : public DmxUsbCommon {
             END
         };
 
-        // Parameters of the current open / close, guarded by _open_close_lock
-        speed_t _baud_rate = 57600;
+        // Parameters of the current open / close. _keep_sending is only set with _open_close_lock held,
+        // before _running is cleared, so the send thread sees the current value when it stops.
+        speed_t _baud_rate JAM_GUARDED_BY(_open_close_lock) = 57600;
         bool _keep_sending = true;
 
         std::thread _send_thread;
         std::thread _receive_thread;
+        std::shared_ptr<IoThreadControl> _send_thread_control;
+        std::shared_ptr<IoThreadControl> _receive_thread_control;
 
         // Control messages to the device (requests, receive mode)
         std::mutex _control_queue_lock;

@@ -4,13 +4,13 @@
 	"version" : "2.0-dev",
 	"author" : "Jan Mech",
 	"authors" : [],
-	"description" : "Objects to control DMX devices with the ENTTEC DMX USB Pro interface",
-	"tags" : [ "DMX", "lighting"],
-	"website" : "https://janmech.net",
+	"description" : "Objects to control DMX devices with the ENTTEC DMX USB Pro and ENTTEC Open DMX USB interfaces",
+	"tags" : [ "DMX", "lighting", "ENTTEC"],
+	"website" : "https://github.com/janmech/jam",
 	"extends" : "",
 	"extensible" : 0,
 	"homepatcher" : "jam_overview.maxpat",
-	"max_version_min" : "8.0", "max_version_max" : "none",
+	"max_version_min" : "9.0", "max_version_max" : "none",
 	"os" : {
 		"macintosh" : {
 			"platform" : [ "x64", "aarch64" ],
@@ -19,13 +19,15 @@
 	},
 	"package_extra" : {
 		"reverse_domain" : "net.janmech",
-		"copyright" : "Copyright (c) 2025 Jan Mech - The MIT Lisence"
+		"copyright" : "Copyright (c) 2026 Jan Mech - The MIT License"
 	},
 	"filelist" : 	{
-		"externals" : [ "jam.dmxusbpro.mxo", "jam.dmxusbpro~.mxo"],
-		"extensions": ["jam.dmxdevice.manager.mxo"],
-		"help" : [ "jam.dmxusbpro.maxhelp", "jam.dmxusbpro~.maxhelp" ],
-		"javascript" : [ "jam.helpdetails.js", "jam.helpstarter.js" ],
-		"docs" : ["jam.dmxusbpro.maxref.xml", "jam.dmxusbpro~.maxref.xml", "topics/01_jam_topic.maxvig.xml" ]
+		"externals" : [ "jam.dmxusbpro.mxo", "jam.dmxusbpro~.mxo", "jam.opendmxusb.mxo", "jam.opendmxusb~.mxo" ],
+		"extensions": [ "jam.dmxdevice.manager.mxo" ],
+		"help" : [ "jam.dmxusbpro.maxhelp", "jam.dmxusbpro~.maxhelp", "jam.opendmxusb.maxhelp", "jam.opendmxusb~.maxhelp" ],
+		"javascript" : ["jam.helpdetails.js", "jam.helpstarter.js" ],
+		"docs" : [ "jam.dmxusbpro.maxref.xml", "jam.dmxusbpro~.maxref.xml", "jam.opendmxusb.maxref.xml", "jam.opendmxusb~.maxref.xml" ],
+		"patchers" : [ "jam_overview.maxpat" ],
+		"snippets" : []
 	}
 }

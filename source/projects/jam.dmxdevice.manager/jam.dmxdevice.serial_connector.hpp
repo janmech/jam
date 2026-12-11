@@ -25,6 +25,7 @@
 #include <unordered_map>
 #include <vector>
 #include "../jam.dmxdevice.connector/jam.dmxdevice.serial_connector_interface.hpp"
+#include "../jam.helper/thread_safety.hpp"
 
 
 namespace jam::dmx {
@@ -62,12 +63,12 @@ class SerialConnector final : public SerialConnectorInterface {
         SerialConnector() {};
 
         // Called concurrently by all instances, from Max threads and I/O threads
-        std::mutex _devices_lock;     // guards _device_paths
-        std::mutex _connections_lock; // guards _connections
+        Mutex _devices_lock;
+        Mutex _connections_lock;
 
-        std::vector<std::string> _device_paths;
-        connection_map_t _connections;
-        void _loadDevicesLocked();
+        std::vector<std::string> _device_paths JAM_GUARDED_BY(_devices_lock);
+        connection_map_t _connections JAM_GUARDED_BY(_connections_lock);
+        void _loadDevicesLocked() JAM_REQUIRES(_devices_lock);
         kern_return_t _findModems(io_iterator_t *matchingServices);
         kern_return_t _getModemPaths(io_iterator_t serialPortIterator, std::vector<std::string>& path_map);
         bool _addConnection(std::string port_name, termios options, int file_descriptor);

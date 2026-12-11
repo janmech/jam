@@ -1,7 +1,7 @@
 # Copyright 2018 The Min-DevKit Authors. All rights reserved.
 # Use of this source code is governed by the MIT License found in the License.md file.
 
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.19)
 
 set(C74_BUILD_MAX_EXTENSION 1)
 
@@ -22,10 +22,10 @@ include_directories(SYSTEM
 
 set( SOURCE_FILES
 	${PROJECT_NAME}.cpp
-    ${PROJECT_NAME}.hpp
     jam.dmxdevice.serial_connector.cpp
     jam.dmxdevice.serial_connector.hpp
     ../jam.dmxdevice.connector/jam.dmxdevice.serial_connector_interface.hpp
+    ../jam.helper/thread_safety.hpp
 )
 
 
@@ -44,6 +44,10 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     "-framework CoreFoundation"
     "-framework IOKit"
 )
+
+# Clang Thread Safety Analysis: lock annotations (jam.helper/thread_safety.hpp) are checked, violations are errors
+target_compile_options(${PROJECT_NAME} PRIVATE -Wthread-safety -Werror=thread-safety)
+
 
 include(${C74_MIN_API_DIR}/script/min-posttarget.cmake)
 

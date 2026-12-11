@@ -76,7 +76,7 @@ protected:
 
     void onDmxReceived(unsigned char status, const unsigned char *data, std::size_t size) override {
         if (status != 0) {
-            this->_enqueueMsgToMax({ TO_MAX_CONSOLE_WARN, "corrupt DMX package received." });
+            this->_enqueueMsgToMax({ TO_MAX_CONSOLE_WARN, "corrupt DMX packet received." });
             return;
         }
 
@@ -150,11 +150,11 @@ public:
         }
     }
 
-    MIN_DESCRIPTION     { "Connect to the ENTTEC DMX USB Pro interface. Conrol DMX data with lists. <br/><i>The recommended firmware version is 1.44</i>" };
+    MIN_DESCRIPTION     { "Connect to the ENTTEC DMX USB Pro interface. Control DMX data with lists. <br/><i>The recommended firmware version is 1.44</i>" };
 
     MIN_TAGS            { "DMX control" };
     MIN_AUTHOR          { "Jan Mech" };
-    MIN_RELATED         { "jam.dmxusbpro~, serial"};
+    MIN_RELATED         { "jam.dmxusbpro~, jam.opendmxusb, jam.opendmxusb~, serial" };
 
     inlet<> input_1    { this, "(anything) Control Messages", "anything" };
     outlet<> output_1   { this, "(list) DMX Output <startcode> <channel> <value>", "list" };
@@ -229,7 +229,7 @@ public:
         "verbose",
         false,
         title { "Verbose" },
-        description { "If set to 0 (default), only serial devices following the ENTTEC USB DMX Pro naming convention will be enabled in a umenu connected to the third outlet. <br /> If set to 1 all serial devices will be enabled and more information about the coinnection state will be printed to the Max console." },
+        description { "If set to 0 (default), only serial devices following the ENTTEC USB DMX Pro naming convention will be enabled in a umenu connected to the third outlet. <br /> If set to 1 all serial devices will be enabled and more information about the connection state will be printed to the Max console." },
         setter { MIN_FUNCTION {
             atoms cleaned_args;
             jam::checkAndFillAttrArgs<bool>(args, &cleaned_args, 1, false);
@@ -250,14 +250,14 @@ public:
     };
 
     attribute<int> baudrate {
-        this, "baudrate", 56700,
+        this, "baudrate", 57600,
         title {"Device Baud Rate"},
-        description{"Set the baud rate for communicating with the interface. Default: 56700"},
+        description{"Set the baud rate for communicating with the interface. Default: 57600"},
         range {9600, 256000},
         setter {
             MIN_FUNCTION {
                 atoms cleaned_args;
-                jam::checkAndFillAttrArgs<int>(args, &cleaned_args, 1, 56700);
+                jam::checkAndFillAttrArgs<int>(args, &cleaned_args, 1, 57600);
                 int value = (int)cleaned_args[0];
                 value = std::clamp(value, 9600, 256000);
                 cleaned_args[0] = value;
@@ -273,7 +273,7 @@ public:
     attribute<symbol> outformat {
         this, "outformat", "list",
         title { "DMX data output format" },
-        description { "DMX data format sent to first outlet. If set to 'list' (default) a list of pairs of <i>DMX Channel</i> and <i>DMX Value</i> will be send out. If set to 'raw' outputs the raw bytes of received DMX data:<br />First byte: Status code. Following Bytes: DMX values.<br />" },
+        description { "DMX data format sent to first outlet. If set to 'list' (default) a list of pairs of <i>DMX Channel</i> and <i>DMX Value</i> will be sent out. If set to 'raw', the raw bytes of received DMX data will be sent out:<br />First byte: Status code. Following bytes: DMX values.<br />" },
         range {"raw", "list"},
         setter {
             MIN_FUNCTION {
@@ -293,7 +293,7 @@ public:
     attribute<symbol> outmode {
         this, "outmode", "onchange",
         title { "DMX data output mode" },
-        description { "If set to 'onchange' (default) first outlet will only send out DMX data if values have changed. <bvr />If set to 'always' every received DMX package will we sent out the first outlet." },
+        description { "If set to 'onchange' (default), the first outlet will only send out DMX data if values have changed. <br />If set to 'always', every received DMX packet will be sent out the first outlet." },
         range {"onchange", "always"},
         setter {
             MIN_FUNCTION {
@@ -399,10 +399,6 @@ public:
     message<threadsafe::yes> list {
         this, "list", "An even number of integers, indicating pairs of <i>DMX Channel</i> and <i>DMX Value</i>.<br/>Sets the specified channels to the specified values.",
         MIN_FUNCTION {
-            if(!this->isDeviceOpen()) {
-                return{};
-            }
-
                 // Checking argument count
             if(args.empty() || args.size() % 2 != 0) {
                 cerr << "Invalid argument count for message list. Expecting pairs of integers (0-255): DMX Channel | DMX Value." << endl;
@@ -412,7 +408,7 @@ public:
                 //Are all arguments integers?
             for(std::size_t i = 0; i < args.size(); i++) {
                 if(args[i].type() != message_type::int_argument) {
-                    cerr << "Invalid arument type. Expeting list on integers." << endl;
+                    cerr << "Invalid argument type. Expecting a list of integers." << endl;
                     return {};
                 }
             }
@@ -439,7 +435,7 @@ public:
 
     message<threadsafe::yes> devicesettings {
         this, "devicesettings",
-        "Read firmware version, breaketime, MAB time and refresh rate from the device and send it out the rightmost outlet.",
+        "Read firmware version, break time, MAB time and refresh rate from the device and send them out the rightmost outlet.",
         MIN_FUNCTION {
             if(args.size() > 0) {
                 cwarn << "extra argument for message 'devicesettings'" << endl;
@@ -455,7 +451,7 @@ public:
     };
 
     message<threadsafe::yes> deviceserial {
-        this, "deviceserial", "Get the devices serial number.<br/><b>NOTE:</b> If the device is currently outputting DMX data, sending this message will set it back to send mode",
+        this, "deviceserial", "Get the device's serial number.<br/><b>NOTE:</b> If the device is currently receiving DMX data, sending this message will set it back to send mode",
         MIN_FUNCTION {
             if(args.size() > 0) {
                 cwarn << "extra argument for message 'deviceserial'" << endl;
@@ -487,21 +483,13 @@ public:
     message<threadsafe::yes> blackout {
         this, "blackout", "Set all DMX channels temporarily to 0.",
         MIN_FUNCTION {
-            if(!this->isDeviceOpen()) {
-                if(this->verbose) {
-                    cerr << "Cannot set blackout, not connected" << endl;
-                }
-
-                return {};
-            }
-
             if (args.size() > 1) {
                 cwarn << "extra argument for message 'blackout'" << endl;
                 return {};
             }
 
             if(args.empty() || args[0].type() != message_type::int_argument) {
-                cerr << "Invalid argument type for message 'blackout. Expected a boolean" << endl;
+                cerr << "Invalid argument type for message 'blackout'. Expected a boolean" << endl;
                 return {};
             }
 

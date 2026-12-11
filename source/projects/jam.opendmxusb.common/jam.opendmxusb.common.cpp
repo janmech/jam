@@ -4,7 +4,6 @@
 #include <cstring>
 #include <deque>
 #include <pthread.h>
-#include <sys/ioctl.h>
 
 
 namespace jam::dmx {
@@ -18,13 +17,13 @@ OpenDmxUsbCommon::OpenDmxUsbCommon()
 OpenDmxUsbCommon::~OpenDmxUsbCommon() {
     // Safety net only: derived classes must already have closed the device in their own destructor.
     // Must happen here and not in ~DmxUsbCommon(), so stopDevice() still stops the send thread.
-    std::lock_guard<std::mutex> lock(this->_open_close_lock);
+    MutexLock lock(this->_open_close_lock);
     this->_blackout_on_close = false;
     this->_closeLocked();
 }
 
 bool OpenDmxUsbCommon::closeDevice(bool blackout_on_close) {
-    std::lock_guard<std::mutex> lock(this->_open_close_lock);
+    MutexLock lock(this->_open_close_lock);
 
     this->_blackout_on_close = blackout_on_close;
     return this->_closeLocked();
@@ -32,6 +31,10 @@ bool OpenDmxUsbCommon::closeDevice(bool blackout_on_close) {
 
 void OpenDmxUsbCommon::setRefreshRate(int frames_per_second) {
     this->_refresh_rate = std::clamp(frames_per_second, MIN_REFRESH, MAX_REFRESH);
+}
+
+int OpenDmxUsbCommon::getFrameRate() const {
+    return this->_frame_rate;
 }
 
 SerialPortSettings OpenDmxUsbCommon::portSettings() const {
@@ -42,26 +45,23 @@ SerialPortSettings OpenDmxUsbCommon::portSettings() const {
     return settings;
 }
 
-// Called by DmxUsbCommon with _open_close_lock held, after the port has been opened.
+// Called by DmxUsbCommon after the port has been opened.
 void OpenDmxUsbCommon::startDevice() {
-    this->_running     = true;
-    this->_send_thread = std::thread(&OpenDmxUsbCommon::_sendLoop, this, this->getOpenDeviceName());
+    this->_frame_rate = -1; // never report a value from an earlier connection
+    this->_running    = true;
+
+    std::string port_name = this->getOpenDeviceName();
+    this->_send_thread = this->_startIoThread(this->_send_thread_control, [this, port_name] {
+        this->_sendLoop(port_name);
+    });
 }
 
-// Called by DmxUsbCommon with _open_close_lock held, before the port is closed.
+// Called by DmxUsbCommon before the port is closed.
+// The send thread sends the blackout frame itself before it exits.
 void OpenDmxUsbCommon::stopDevice() {
     this->_running = false;
     this->wakeIoThreads();
-
-    if (this->_send_thread.joinable()) {
-        this->_send_thread.join();
-    }
-
-    // The send thread has stopped, so the port can be written to directly.
-    if (this->_blackout_on_close && !this->_connection_lost) {
-        const unsigned char blackout[UNIVERSE_SIZE] = {};
-        this->_sendFrame(blackout);
-    }
+    this->_stopIoThread(this->_send_thread, this->_send_thread_control);
 }
 
 // Wakes the send thread while it waits for the next frame.
@@ -70,7 +70,7 @@ void OpenDmxUsbCommon::wakeIoThreads() {
     this->_wait_cv.notify_all();
 }
 
-// Sends the current frame continuously at the refresh rate: the Open DMX USB has no memory.
+// Sends the current frame continuously at the refresh rate: the ENTTEC Open DMX USB has no memory.
 void OpenDmxUsbCommon::_sendLoop(std::string port_name) {
     this->onLog(LogLevel::INFO, "starting send thread");
 
@@ -97,6 +97,8 @@ void OpenDmxUsbCommon::_sendLoop(std::string port_name) {
             double seconds    = std::chrono::duration<double>(frame_times.back() - frame_times.front()).count();
             int    frame_rate = (int)std::lround((frame_times.size() - 1) / seconds);
 
+            this->_frame_rate = frame_rate;
+
             // First value as soon as it can be measured, then only changes, not more often than FRAME_RATE_REPORT_INTERVAL
             if (!frame_rate_reported
                 || (frame_rate != reported_frame_rate && frame_start - last_report_time >= FRAME_RATE_REPORT_INTERVAL)) {
@@ -108,7 +110,7 @@ void OpenDmxUsbCommon::_sendLoop(std::string port_name) {
         }
 
         // Test if the device connection is healthy
-        int connection_state = this->_connector->connectionState(port_name);
+        int connection_state = this->_connectionState(port_name);
 
         if (connection_state != SerialConnectorInterface::ConnectionState::OK) {
             this->_reportConnectionLost(connection_state == SerialConnectorInterface::ConnectionState::MISSING
@@ -140,18 +142,24 @@ void OpenDmxUsbCommon::_sendLoop(std::string port_name) {
         });
     }
 
+    // Closed normally (not lost): the last frame of the connection
+    if (this->_blackout_on_close && !this->_connection_lost) {
+        const unsigned char blackout[UNIVERSE_SIZE] = {};
+        this->_sendFrame(blackout);
+    }
+
     this->onLog(LogLevel::INFO, "stopping send thread");
 }
 
 // One DMX512 frame: break, mark-after-break, start code + channels.
 // Returns after the frame has been transmitted (_writeAll waits for it), so the next break can't cut it off.
 bool OpenDmxUsbCommon::_sendFrame(const unsigned char *channels) {
-    if (ioctl(this->_fd, TIOCSBRK) == -1) {
+    if (!this->_setBreak(true)) {
         return false;
     }
     std::this_thread::sleep_for(BREAK_TIME);
 
-    if (ioctl(this->_fd, TIOCCBRK) == -1) {
+    if (!this->_setBreak(false)) {
         return false;
     }
     std::this_thread::sleep_for(MAB_TIME);

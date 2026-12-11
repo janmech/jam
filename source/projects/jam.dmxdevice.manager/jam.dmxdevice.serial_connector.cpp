@@ -4,7 +4,7 @@
 namespace jam::dmx {
 
 std::vector<std::string> SerialConnector::getDevicePaths() {
-    std::lock_guard<std::mutex> lock(this->_devices_lock);
+    MutexLock lock(this->_devices_lock);
     return this->_device_paths;
 }
 
@@ -12,7 +12,7 @@ std::vector<std::string> SerialConnector::getDevicePaths() {
 std::vector<std::string> SerialConnector::getDeviceNames(DeviceType device_type, bool verbose, bool reload) {
     const std::string        callout_prefix = "/dev/cu.";
     std::vector<std::string> device_names;
-    std::lock_guard<std::mutex> lock(this->_devices_lock);
+    MutexLock lock(this->_devices_lock);
 
     if(this->_device_paths.size() == 0 || reload) {
         this->_loadDevicesLocked();
@@ -49,16 +49,15 @@ std::vector<std::string> SerialConnector::getDeviceNames(DeviceType device_type,
 }
 
 void SerialConnector::loadDevices() {
-    std::lock_guard<std::mutex> lock(this->_devices_lock);
+    MutexLock lock(this->_devices_lock);
     this->_loadDevicesLocked();
 }
 
-// Must be called with _devices_lock held.
 void SerialConnector::_loadDevicesLocked() {
     std::vector<std::string> serial_devices;
     io_iterator_t            serialPortIterator = IO_OBJECT_NULL;
 
-    if (KERN_SUCCESS == this->_findModems(&serialPortIterator)) {
+    if (this->_findModems(&serialPortIterator) == KERN_SUCCESS) {
         this->_getModemPaths(serialPortIterator, serial_devices);
     }
 
@@ -90,7 +89,7 @@ kern_return_t SerialConnector::_findModems(io_iterator_t *matchingServices) {
     // Get an iterator across all matching devices.
     kernResult = IOServiceGetMatchingServices(kIOMainPortDefault,classesToMatch, matchingServices);
 
-    if (KERN_SUCCESS != kernResult) {
+    if (kernResult != KERN_SUCCESS) {
         goto exit;
     }
 
@@ -108,8 +107,8 @@ kern_return_t SerialConnector::_getModemPaths(io_iterator_t serialPortIterator,s
     while ((modemService = IOIteratorNext(serialPortIterator))) {
         CFTypeRef bsdPathAsCFString;
 
-        // Get the callout device's path (/dev/cu.xxxxx). The¬ callout device should almost always be
-        // used: the dialin device (/dev/options.xxxxx) would be used when monitoring a serial port for
+        // Get the callout device's path (/dev/cu.xxxxx). The callout device should almost always be
+        // used: the dialin device (/dev/tty.xxxxx) would be used when monitoring a serial port for
         // incoming calls, e.g. a fax listener.
 
         bsdPathAsCFString = IORegistryEntryCreateCFProperty(modemService,
@@ -132,7 +131,7 @@ kern_return_t SerialConnector::_getModemPaths(io_iterator_t serialPortIterator,s
             path_map.push_back(temp_path);
             CFRelease(bsdPathAsCFString);
 
-            if (result && KERN_SUCCESS != kernResult) {
+            if (result && kernResult != KERN_SUCCESS) {
                 kernResult = KERN_SUCCESS;
             }
         }
@@ -234,7 +233,7 @@ int  SerialConnector::openSerialPort(const std::string port_name, const SerialPo
         }
     }
 
-    // If successfull opened store termios options and file descriptor in maps.
+    // If successfully opened, store termios options and file descriptor in maps.
     // Fails if another instance has opened the same port in the meantime.
     if (!this->_addConnection(port_name, options, fd)) {
         close(fd);
@@ -244,7 +243,7 @@ int  SerialConnector::openSerialPort(const std::string port_name, const SerialPo
 
  fail:
 
-    // Opening port faild. Don't touch the connection map: the port may be registered by another instance.
+    // Opening port failed. Don't touch the connection map: the port may be registered by another instance.
     if (fd >= 0) {
         close(fd);
     }
@@ -258,6 +257,9 @@ int  SerialConnector::closeSerialPort(std::string port_name) {
 
 
     if(fd != -1) {
+        // Discard output that wasn't transmitted (only left if the device stopped responding),
+        // so close() doesn't wait for it
+        tcflush(fd, TCOFLUSH);
         flock(fd, LOCK_UN | LOCK_NB); // unlock file
         close_success = close(fd);
 
@@ -270,14 +272,14 @@ int  SerialConnector::closeSerialPort(std::string port_name) {
 }
 
 int  SerialConnector::getFd(std::string port_name) {
-    std::lock_guard<std::mutex> lock(this->_connections_lock);
+    MutexLock lock(this->_connections_lock);
     auto connection = this->_connections.find(port_name);
 
     return connection != this->_connections.end() ? connection->second.fid : -1;
 }
 
 bool SerialConnector::isConnected(std::string port_name) {
-    std::lock_guard<std::mutex> lock(this->_connections_lock);
+    MutexLock lock(this->_connections_lock);
 
     return this->_connections.find(port_name) != this->_connections.end();
 }
@@ -323,7 +325,7 @@ int  SerialConnector::connectionState(std::string port_name) {
 }
 
 bool SerialConnector::_getSerialOptions(std::string port_name, termios &serial_option) {
-    std::lock_guard<std::mutex> lock(this->_connections_lock);
+    MutexLock lock(this->_connections_lock);
     auto connection = this->_connections.find(port_name);
 
     if (connection == this->_connections.end()) {
@@ -339,12 +341,12 @@ bool SerialConnector::_addConnection(const std::string port_name, const termios 
         file_descriptor
     };
 
-    std::lock_guard<std::mutex> lock(this->_connections_lock);
+    MutexLock lock(this->_connections_lock);
     return this->_connections.emplace(port_name, connection).second;
 }
 
 void SerialConnector::_removeConnection(const std::string port_name) {
-    std::lock_guard<std::mutex> lock(this->_connections_lock);
+    MutexLock lock(this->_connections_lock);
     this->_connections.erase(port_name);
 }
 

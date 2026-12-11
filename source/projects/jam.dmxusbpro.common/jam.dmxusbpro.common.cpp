@@ -24,13 +24,13 @@ DmxUsbProCommon::DmxUsbProCommon()
 DmxUsbProCommon::~DmxUsbProCommon() {
     // Safety net only: derived classes must already have closed the device in their own destructor.
     // Must happen here and not in ~DmxUsbCommon(), so stopDevice() still stops the I/O threads.
-    std::lock_guard<std::mutex> lock(this->_open_close_lock);
+    MutexLock lock(this->_open_close_lock);
     this->_keep_sending = true;
     this->_closeLocked();
 }
 
 DmxUsbProCommon::OpenResult DmxUsbProCommon::openDevice(const std::string &port_name, int baud_rate, bool keep_sending) {
-    std::lock_guard<std::mutex> lock(this->_open_close_lock);
+    MutexLock lock(this->_open_close_lock);
 
     this->_baud_rate    = (speed_t)baud_rate;
     this->_keep_sending = keep_sending; // for closing a previously opened port
@@ -38,14 +38,14 @@ DmxUsbProCommon::OpenResult DmxUsbProCommon::openDevice(const std::string &port_
 }
 
 bool DmxUsbProCommon::closeDevice(bool keep_sending) {
-    std::lock_guard<std::mutex> lock(this->_open_close_lock);
+    MutexLock lock(this->_open_close_lock);
 
     this->_keep_sending = keep_sending;
     return this->_closeLocked();
 }
 
 bool DmxUsbProCommon::closeDeviceIfLost(bool keep_sending) {
-    std::lock_guard<std::mutex> lock(this->_open_close_lock);
+    MutexLock lock(this->_open_close_lock);
 
     this->_keep_sending = keep_sending;
     return this->_closeIfLostLocked();
@@ -84,7 +84,7 @@ SerialPortSettings DmxUsbProCommon::portSettings() const {
     return settings;
 }
 
-// Called by DmxUsbCommon with _open_close_lock held, after the port has been opened.
+// Called by DmxUsbCommon after the port has been opened.
 void DmxUsbProCommon::startDevice() {
     {
         std::lock_guard<std::mutex> queue_lock(this->_control_queue_lock);
@@ -93,38 +93,24 @@ void DmxUsbProCommon::startDevice() {
     this->_resetParser();
     this->_running = true;
 
-    this->_receive_thread = std::thread(&DmxUsbProCommon::_receiveLoop, this, this->getOpenDeviceName());
-    this->_send_thread    = std::thread(&DmxUsbProCommon::_sendLoop, this);
+    std::string port_name = this->getOpenDeviceName();
+    this->_receive_thread = this->_startIoThread(this->_receive_thread_control, [this, port_name] {
+        this->_receiveLoop(port_name);
+    });
+    this->_send_thread = this->_startIoThread(this->_send_thread_control, [this] {
+        this->_sendLoop();
+    });
 }
 
-// Called by DmxUsbCommon with _open_close_lock held, before the port is closed.
+// Called by DmxUsbCommon before the port is closed.
+// The send thread sends the last data (last frame or receive mode) itself before it exits.
 void DmxUsbProCommon::stopDevice() {
     this->_running = false;
     this->_control_queue_cv.notify_all();
 
-    if (this->_send_thread.joinable()) {
-        this->_send_thread.join();
-    }
-    if (this->_receive_thread.joinable()) {
-        this->_receive_thread.join();
-    }
+    this->_stopIoThread(this->_send_thread, this->_send_thread_control);
+    this->_stopIoThread(this->_receive_thread, this->_receive_thread_control);
 
-    // The I/O threads have stopped, so the port can be written to directly.
-    if (!this->_connection_lost) {
-        if (this->_keep_sending) {
-            // Make sure the device keeps sending the latest values
-            this->_sendPendingFrame();
-        } else {
-            // Receive mode stops the DMX output of the device
-            const unsigned char receive_mode[] = {
-                MSG_START_CONDITION,
-                MSG_LABEL_RECEIVE_DMX,
-                0x01, 0x00, 0x00,
-                MSG_END_CONDITION
-            };
-            this->_writeAll(receive_mode, sizeof(receive_mode));
-        }
-    }
     if (!this->_keep_sending) {
         this->_discardPendingFrame();
     }
@@ -152,7 +138,7 @@ bool DmxUsbProCommon::_pushControlMessage(std::vector<unsigned char> message) {
 }
 
 // Sends the latest frame if a new one was submitted. The USB Pro keeps repeating it on its own.
-// Only called by the send thread, or by stopDevice() after the send thread has stopped.
+// Only called by the send thread.
 bool DmxUsbProCommon::_sendPendingFrame() {
     if (!this->_takeNewFrame()) {
         return true;
@@ -194,6 +180,23 @@ void DmxUsbProCommon::_sendLoop() {
         }
     }
 
+    // Closed normally (not lost): the last data of the connection
+    if (!this->_connection_lost) {
+        if (this->_keep_sending) {
+            // Make sure the device keeps sending the latest values
+            this->_sendPendingFrame();
+        } else {
+            // Receive mode stops the DMX output of the device
+            const unsigned char receive_mode[] = {
+                MSG_START_CONDITION,
+                MSG_LABEL_RECEIVE_DMX,
+                0x01, 0x00, 0x00,
+                MSG_END_CONDITION
+            };
+            this->_writeAll(receive_mode, sizeof(receive_mode));
+        }
+    }
+
     this->onLog(LogLevel::INFO, "stopping send thread");
 }
 
@@ -204,7 +207,7 @@ void DmxUsbProCommon::_receiveLoop(std::string port_name) {
 
     while (this->_running) {
         // Test if the device connection is healthy
-        int connection_state = this->_connector->connectionState(port_name);
+        int connection_state = this->_connectionState(port_name);
 
         if (connection_state != SerialConnectorInterface::ConnectionState::OK) {
             this->_reportConnectionLost(connection_state == SerialConnectorInterface::ConnectionState::MISSING
@@ -214,7 +217,7 @@ void DmxUsbProCommon::_receiveLoop(std::string port_name) {
         }
 
         // Returns after at most VTIME (0.1s) if nothing is received
-        ssize_t byte_count = ::read(this->_fd, buffer.data(), buffer.size());
+        ssize_t byte_count = this->_readSome(buffer.data(), buffer.size());
 
         if (byte_count < 0) {
             if (errno == EINTR || errno == EAGAIN) {

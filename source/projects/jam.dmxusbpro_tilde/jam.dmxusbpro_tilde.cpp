@@ -123,7 +123,7 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
                 int  dmx_channel_index = args[i];
 
                 if(std::find(this->_inlet_dmx_channel.begin(), this->_inlet_dmx_channel.end(), dmx_channel_index) != this->_inlet_dmx_channel.end()) {
-                    error(std::string(OBJECT_MESSAGE_PREFIX) + "multile inlets assinged to the same DMX channel.");
+                    error(std::string(OBJECT_MESSAGE_PREFIX) + "multiple inlets assigned to the same DMX channel.");
                 }
 
                 auto dmx_inlet = std::make_unique<inlet<> >(this, "(signal) DMX channel " + std::string(args[i]));
@@ -141,13 +141,13 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
             }
         }
 
-        MIN_DESCRIPTION     { "Connect to the ENTTEC DMX USB Pro interface. Conrol DMX data with signals. <br/> The recommended firmware version is 1.44" };
+        MIN_DESCRIPTION     { "Connect to the ENTTEC DMX USB Pro interface. Control DMX data with signals. <br/> The recommended firmware version is 1.44" };
 
         MIN_TAGS            { "DMX control" };
         MIN_AUTHOR          { "Jan Mech" };
-        MIN_RELATED         { "jam.dmxusbpro, serial" };
+        MIN_RELATED         { "jam.dmxusbpro, jam.opendmxusb, jam.opendmxusb~, serial" };
 
-        argument<int> dmx_channel { this, "DMX_channels", "A list of DMX channel numbers. Each argument creates an signal inlet, to control the idicated channel." };
+        argument<int> dmx_channel { this, "DMX_channels", "A list of DMX channel numbers. Each argument creates a signal inlet to control the indicated channel." };
 
         inlet<> input_1    { this, "(signal) DMX master", "signal" };
         outlet<thread_check::scheduler, thread_action::fifo> output_1   { this, "DMX Output <startcode> <channel> <value>", "list" };
@@ -218,13 +218,13 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
         };
 
         attribute<int> baudrate {
-            this, "baudrate", 56700,
+            this, "baudrate", 57600,
             title {"Device Baud Rate"},
-            description{"Set the baud rate for communicating with the interface. Default: 56700"},
+            description{"Set the baud rate for communicating with the interface. Default: 57600"},
             setter {
                 MIN_FUNCTION {
                     atoms cleaned_args;
-                    jam::checkAndFillAttrArgs<int>(args, &cleaned_args, 1, 56700);
+                    jam::checkAndFillAttrArgs<int>(args, &cleaned_args, 1, 57600);
                     int value = (int)cleaned_args[0];
                     value = std::clamp(value, 9600, 256000);
                     cleaned_args[0] = value;
@@ -253,7 +253,7 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
             this,
             "push",
             20,
-            title { "Push Intermal (ms)" },
+            title { "Push Interval (ms)" },
             description { "Minimum interval to push DMX value changes to the device in ms."},
             setter { MIN_FUNCTION {
                 atoms cleaned_args;
@@ -271,7 +271,7 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
             "verbose",
             false,
             title { "Verbose" },
-            description { "If set to 0 (default), only serial devices following the ENTTEC USB DMX Pro naming convention will be enabled in a umenu connected to the third outlet. <br /> If set to 1 all serial devices will be enabled and more information about the coinnection state will be printed to the Max console." },
+            description { "If set to 0 (default), only serial devices following the ENTTEC USB DMX Pro naming convention will be enabled in a umenu connected to the third outlet. <br /> If set to 1 all serial devices will be enabled and more information about the connection state will be printed to the Max console." },
             setter { MIN_FUNCTION {
                 atoms cleaned_args;
                 jam::checkAndFillAttrArgs<bool>(args, &cleaned_args, 1, false);
@@ -354,7 +354,7 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
 
         message<threadsafe::yes> devicesettings {
             this, "devicesettings",
-            "Read firmware version, breaketime, MAB time and refresh rate from the device and send it out the rightmost outlet.",
+            "Read firmware version, break time, MAB time and refresh rate from the device and send them out the rightmost outlet.",
             MIN_FUNCTION {
                 if(args.size() > 0) {
                     cwarn << "extra argument for message 'devicesettings'" << endl;
@@ -370,7 +370,7 @@ class dmxusbpro_tilde : public object<dmxusbpro_tilde>, public vector_operator<>
         };
 
         message<threadsafe::yes> deviceserial {
-            this, "deviceserial", "Get the devices serial number.",
+            this, "deviceserial", "Get the device's serial number.",
             MIN_FUNCTION {
                 if(args.size() > 0) {
                     cwarn << "extra argument for message 'deviceserial'" << endl;

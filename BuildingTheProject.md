@@ -1,28 +1,23 @@
 # How to build the project
-## Building the Xcode project:
 
-**1.** cd into the project folder:
+Requirements: Xcode and CMake 3.19 or higher.
+
+**1.** Clone the repository including its submodules (`min-api` and `min-lib`):
+
+``git clone --recursive https://github.com/janmech/jam.git``
+
+If the repository was cloned without `--recursive`, get the submodules with ``git submodule update --init --recursive``
+
+**2.** cd into the project folder and create the 'build' directory:
 
 ``cd jam``
 
-**2.** create the 'build' directory:
 ``mkdir build``
 
-**3.**  `` cd build`` and run ``cmake cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -G Xcode ..`` 
+**3.** ``cd build`` and generate the Xcode project:
 
-## Manual steps to configure the build targets:
+``cmake -G Xcode ..``
 
-> I haven't figuered out yet how to automize these steps with cmake. For now there steps have to be done manually:
+**4.** Open ``build/jam.xcodeproj`` in Xcode and build the target *ALL_BUILD*. The externals are written to the `externals` folder of the package, the extension to the `extensions` folder.
 
-### Target: *jam.dmxusbpro*
-Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
-
-* 	CoreFoundation.framework
-* 	IOKit.framework
-
-### Target: *jam.dmxusbpro_tilde*
-Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
-
-* 	CoreFoundation.framework
-* 	IOKit.framework
-
+No manual configuration of the targets is needed: the `CMakeLists.txt` files set up everything, including the linked frameworks.

@@ -1,68 +1,60 @@
 # jam - Max Package
-The jam package is a collections of externals for [Cycling'74 Max](https://cycling74.com) for working to interface with a ENTTEC DMX USB Pro DMX controller.
-
-The objects to work with show laser projectors that have an ILDA interface are in the separate [jaml package](https://github.com/janmech/jaml).
-
-List of externals:
-
-* `jam.dmxusbpro`- Connect to the ENTTEC DMX USB Pro interface. Conrol DMX data with lists.
-* `jam.dmxusbpro~` - Connect to the ENTTEC DMX USB Pro interface. Conrol DMX data with signals.
+The jam package is a collection of externals for [Cycling '74 Max](https://cycling74.com) to control DMX devices through an ENTTEC USB interface.
 
 
+## Supported interfaces
 
+* **ENTTEC DMX USB Pro.** The interface keeps sending the last DMX frame on its own and can also receive DMX. Recommended firmware version: 1.44
+* **ENTTEC Open DMX USB.** The interface has no processor or memory of its own: the objects send the DMX frames continuously at an adjustable refresh rate.
 
+## Externals
+
+* `jam.dmxusbpro` - Connect to the ENTTEC DMX USB Pro interface. Control DMX data with lists.
+* `jam.dmxusbpro~` - Connect to the ENTTEC DMX USB Pro interface. Control DMX data with signals.
+* `jam.opendmxusb` - Connect to the ENTTEC Open DMX USB interface. Control DMX data with lists.
+* `jam.opendmxusb~` - Connect to the ENTTEC Open DMX USB interface. Control DMX data with signals.
+
+The extension `jam.dmxdevice.manager` (in the `extensions` folder of the package) manages the serial ports shared by all objects. It is loaded by Max at startup and is required by all externals.
+
+The help patchers and the overview patcher `jam_overview.maxpat` (the package's home patcher, opened with *Launch* in the Max Package Manager) show how to use the objects.
+
+## Installing
+Download the [latest release](https://github.com/janmech/jam/releases/), unzip it and copy the folder to the Max `Packages` folder. Restart Max.
+
+## System Requirements
+Max: 9.0 or higher
+
+macOS: 12.0 or higher (Intel and Apple Silicon)
+
+Windows: unsupported
 
 ## Contributors / Acknowledgements
 
-The jam package is created with the [Min-DevKit](http://cycling74.github.io/min-devkit/) of Cycling'74 and publisched under The MIT Lisense.
+The jam package is created with the [Min-DevKit](http://cycling74.github.io/min-devkit/) of Cycling '74 and published under the MIT License (see `License.md`).
 
 
-## Installing
-Download the [latests release](https://github.com/janmech/jam/releases/) unzip and copy the folder to the Max packages folder.
-
-## System Requirements:
-Max: 8.0 or higher
-
-MacOS: 12.0 or higher 
-
-Windows: unsupported 
-
- 
 -----------------------------
 
-# How to build the project from scatch
-## Building the Xcode project:
+# How to build the project from scratch
 
-**1.** cd into the project folder:
+Requirements: Xcode and CMake 3.19 or higher.
+
+**1.** Clone the repository including its submodules (`min-api` and `min-lib`):
+
+``git clone --recursive https://github.com/janmech/jam.git``
+
+If the repository was cloned without `--recursive`, get the submodules with ``git submodule update --init --recursive``
+
+**2.** cd into the project folder and create the 'build' directory:
 
 ``cd jam``
 
-**2.** create the 'build' directory:
 ``mkdir build``
 
-**3.**  `` cd build`` and run ``cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -G Xcode ..`` 
+**3.** ``cd build`` and generate the Xcode project:
 
+``cmake -G Xcode ..``
 
-##Manual steps are DEPRECATED. CmakeLists.txt handle this now
-Manual steps to configure the build targets:
+**4.** Open ``build/jam.xcodeproj`` in Xcode and build the target *ALL_BUILD*. The externals are written to the `externals` folder of the package, the extension to the `extensions` folder.
 
-> I haven't figuered out yet how to automize these steps with cmake. For now there steps have to be done manually:
-
-### Target: *jam.dmxusbpro*
-Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
-
-* 	CoreFoundation.framework
-* 	IOKit.framework
-
-### Target: *jam.dmxusbpro_tilde*
-Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
-
-* 	CoreFoundation.framework
-* 	IOKit.framework
-
-### Target: *jam.dmxdevice.manager*
-Select the tab *Build Phases*. In the section *Link Binary With Libraries* add:
-
-* 	CoreFoundation.framework
-* 	IOKit.framework
-
+No manual configuration of the targets is needed: the `CMakeLists.txt` files set up everything, including the linked frameworks.

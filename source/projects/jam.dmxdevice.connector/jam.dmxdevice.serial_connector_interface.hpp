@@ -10,13 +10,13 @@ namespace jam::dmx {
 /// The DMX interfaces supported by the jam objects.
 enum class DeviceType {
     DMX_USB_PRO,    // ENTTEC DMX USB Pro (jam.dmxusbpro, jam.dmxusbpro~)
-    OPEN_DMX_USB    // ENTTEC Open DMX USB (jam.opendmxusb)
+    OPEN_DMX_USB    // ENTTEC Open DMX USB (jam.opendmxusb, jam.opendmxusb~)
 };
 
 /// How a serial port is configured when it is opened.
 struct SerialPortSettings {
     speed_t baud_rate;
-    bool two_stop_bits = false; // 8N2 instead of 8N1 (Open DMX USB: DMX512 line format)
+    bool two_stop_bits = false; // 8N2 instead of 8N1 (ENTTEC Open DMX USB: DMX512 line format)
     bool clear_rts     = false; // clear RTS after opening (enables the RS-485 driver of many Open DMX adapters)
 };
 

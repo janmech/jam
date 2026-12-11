@@ -1,10 +1,18 @@
-/// This is global max objext that shall be loaded as an extension by placing it inside the extension folder of the package
+/// This is a global Max object that shall be loaded as an extension by placing it inside the extension folder of the package
 /// this is a frankenstein-ish patching a traditional c-style max object into the project, because it seems that it is not possible to create nobox object with min-devkit
 
-#include "jam.dmxdevice.manager.hpp"
+#include "c74_min_api.h"
 #include "jam.dmxdevice.serial_connector.hpp"
 
 using namespace c74::max;
+
+
+typedef struct _jam_dmxdm
+{
+    t_object s_obj;     // t_object header
+    jam::dmx::SerialConnectorInterface * _connector = nullptr;
+
+} t_jam_dmxdm;
 
 C74_EXPORT
 
