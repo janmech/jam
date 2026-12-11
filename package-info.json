@@ -1,7 +1,7 @@
 {
 	"name" : "jam",
 	"displayname" : "Jam",
-	"version" : "2.0-dev",
+	"version" : "2.0-alpha",
 	"author" : "Jan Mech",
 	"authors" : [],
 	"description" : "Objects to control DMX devices with the ENTTEC DMX USB Pro and ENTTEC Open DMX USB interfaces",
